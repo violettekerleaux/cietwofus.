@@ -43,25 +43,19 @@ button{font:inherit;color:inherit}
 .glow{color:var(--red);text-shadow:var(--glow)}
 
 /* Grain */
-body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.045;
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.035;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-/* Béton : taches larges et irrégulières sur tout le fond */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .46  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>")}
-/* Lueur rouge qui suit le pointeur */
-.spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(124,77,255,.13),rgba(124,77,255,0) 62%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
-@media (hover:hover) and (pointer:fine){.spot.on{opacity:1}}
 
-/* Intro : la lumière du parking s'allume en clignotant */
-.intro{position:fixed;inset:0;z-index:200;pointer-events:none;background:#000;animation:on .85s steps(1) forwards}
-@keyframes on{0%{opacity:1}30%{opacity:.5}38%{opacity:1}62%{opacity:0}70%{opacity:.4}78%,100%{opacity:0}}
-.intro.done{display:none}
 
 /* ——— En-tête ——— */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-.head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;transition:background .35s,border-color .35s,opacity .4s,transform .4s;border-bottom:1px solid transparent}
+.head.hide{opacity:0;transform:translateY(-100%);pointer-events:none}
+.head.hide:focus-within{opacity:1;transform:none;pointer-events:auto}
+.menu-open .head.hide{opacity:1;transform:none;pointer-events:auto}
 .head.solid{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
 .brand{display:flex;align-items:center;gap:1.6rem;min-width:0}
@@ -100,28 +94,9 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;filter:contrast(1.15) saturate(1.2);transform:scale(1.05);animation:breathe 22s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.13) translateY(-1.5%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 60%,#000 100%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px)}
-/* Néon de plafond qui grésille, cône de lumière, fumée */
-.tube{position:absolute;top:calc(var(--head) + 2.5rem);left:50%;width:min(38vw,460px);height:4px;transform:translateX(-50%);z-index:-1;border-radius:2px;background:#1a0f2e}
-.tube i{position:absolute;inset:0;border-radius:2px;background:#c4adff;box-shadow:0 0 6px 1px rgba(150,110,255,.9),0 0 30px 8px rgba(124,77,255,.4),0 0 110px 26px rgba(124,77,255,.16);animation:tube 11s steps(1) infinite}
-@keyframes tube{0%,100%{opacity:1}31%{opacity:.35}32%{opacity:1}33%{opacity:.6}34%{opacity:1}}
-.cone{position:absolute;top:calc(var(--head) + 2.5rem);left:50%;width:min(120vw,1500px);height:85%;transform:translateX(-50%);z-index:-1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 40% 100% at 50% 0%,rgba(124,77,255,.2),rgba(124,77,255,.05) 45%,transparent 70%);animation:tube 11s steps(1) infinite}
-.fog{position:absolute;inset:-20%;z-index:-1;pointer-events:none;opacity:.7;background:radial-gradient(40% 30% at 28% 72%,rgba(124,77,255,.16),transparent 70%),radial-gradient(35% 25% at 76% 58%,rgba(255,31,31,.08),transparent 70%);animation:fog 16s ease-in-out infinite alternate}
-@keyframes fog{to{transform:translate(6%,-4%) scale(1.1)}}
-.hero .wrap{position:relative;width:100%;padding-bottom:clamp(2rem,6vh,4rem)}
-.kicker{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(1rem,3vw,2rem);color:var(--white-2)}
-.live{display:inline-flex;align-items:center;gap:.7rem}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--glow);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-.hero h1{font-size:clamp(2.6rem,13.5vw,15rem);line-height:.95;letter-spacing:.01em;margin-left:-.04em}
-.hero h1 .o{color:var(--red);text-shadow:0 0 14px rgba(255,31,31,.5),0 0 50px rgba(255,0,0,.25);animation:neon 5s steps(1) infinite}
-@keyframes neon{0%,61%,63%,66%,100%{opacity:1}62%{opacity:.35}65%{opacity:.5}}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-top:clamp(1.25rem,3vw,2.25rem)}
-.hero-row p{max-width:32ch;font-size:clamp(1.05rem,1rem + .45vw,1.3rem);line-height:1.45}
-.credit{position:absolute;right:var(--pad);top:calc(var(--head) + 1rem);color:var(--mute);font-size:.58rem}
-.scroll-hint{position:absolute;right:var(--pad);top:50%;writing-mode:vertical-rl;color:var(--mute);display:flex;align-items:center;gap:.8rem}
-.scroll-hint::after{content:"";width:1px;height:70px;background:linear-gradient(var(--red),transparent);animation:drop 2s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero{align-items:flex-end;justify-content:center}
+.hero h1{font-size:clamp(2.6rem,12vw,13rem);line-height:.95;letter-spacing:.02em;text-align:center;padding-bottom:clamp(2.5rem,8vh,5rem)}
+.hero h1 .o{color:var(--red)}
 
 /* Boutons */
 .btns{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -132,12 +107,6 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .btn svg{width:1.1em;height:1.1em;transition:transform .25s;flex-shrink:0}
 .btn:hover svg{transform:translateX(4px)}
 
-/* Bandeau */
-.marquee{background:var(--black);color:var(--white-2);overflow:hidden;position:relative;z-index:2;border-block:1px solid var(--line)}
-.marquee .track{display:flex;width:max-content;animation:marq 60s linear infinite}
-.marquee span{font-family:var(--wide);font-weight:700;font-size:clamp(.72rem,1.2vw,.9rem);letter-spacing:.3em;text-transform:uppercase;padding:1.1rem 0;white-space:nowrap;line-height:1}
-.marquee span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);vertical-align:.2em;margin:0 2.2em}
-@keyframes marq{to{transform:translateX(-50%)}}
 
 /* Photos fondues dans le noir : elles portent le design */
 .bg-photo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -149,7 +118,6 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 section{position:relative;z-index:2;isolation:isolate}
 .sec{padding:clamp(5rem,13vh,9rem) 0}
 .night{background:radial-gradient(55% 45% at 100% 0%,var(--violet-soft),transparent 70%),var(--night)}
-.rule{height:1px;background:linear-gradient(90deg,var(--red) 0 56px,var(--line) 56px)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
 .sec-head .label{display:flex;gap:1.1rem;color:var(--mute);margin-bottom:1.25rem}
 .sec-head .label b{color:var(--red)}
@@ -174,10 +142,6 @@ section{position:relative;z-index:2;isolation:isolate}
 .manifesto{padding:clamp(5rem,14vh,10rem) 0;min-height:clamp(600px,96vh,960px);display:flex;align-items:center}
 .manifesto>.wrap{width:100%}
 .manifesto blockquote{font-family:var(--wide);font-weight:700;text-transform:uppercase;font-size:clamp(1.35rem,.8rem + 2.6vw,3.3rem);line-height:1.2;letter-spacing:.04em;max-width:22ch}
-.stats{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:960px}
-.stats div{border-top:1px solid var(--line);padding-top:1.1rem}
-.stats strong{display:block;font-family:var(--wide);font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;color:var(--red);margin-bottom:.4rem}
-.stats span{color:var(--mute)}
 
 /* Compagnie */
 .cie-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
@@ -345,8 +309,7 @@ footer a:hover{color:var(--red)}
   :root{--head:64px}
   .hero-row{flex-direction:column;align-items:stretch}
   .btns{flex-direction:column}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .person{grid-template-columns:minmax(0,1fr)}
+    .person{grid-template-columns:minmax(0,1fr)}
   .next{grid-template-columns:minmax(0,1fr)}
   .next .btn{width:100%}
   .gig{grid-template-columns:minmax(0,1fr) auto}
@@ -364,14 +327,11 @@ footer a:hover{color:var(--red)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
-  .intro{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true"></div>
-<div class="spot" id="spot" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="head" id="head">
@@ -391,43 +351,17 @@ footer a:hover{color:var(--red)}
 <main id="top">
 
 <section class="hero" id="accueil">
-  <div class="hero-photo"><img width="1080" height="810" src="img/scene-rouge.jpg" alt="Deux danseuses enlacées sous une lumière rouge"></div>
-  <div class="fog"></div>
-  <div class="tube" aria-hidden="true"><i></i></div>
-  <div class="cone" aria-hidden="true"></div>
-  <span class="credit lbl">© Garance Li</span>
-  <span class="scroll-hint lbl" aria-hidden="true">Descendre</span>
-  <div class="wrap">
-    <div class="kicker lbl"><span class="live">Compagnie de danse contemporaine</span><span>Vannes · Bretagne</span></div>
-    <h1 class="display">TW<span class="o">Ø</span>FUS</h1>
-    <div class="hero-row">
-      <p>Des corps qui cherchent l’instinct, presque sauvages, entre contrôle et abandon.</p>
-      <div class="btns">
-        <a href="#creations" class="btn fill">Les projets <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-        <a href="#contact" class="btn ghost" data-sujet="Programmation d’une pièce">Programmer la compagnie</a>
-      </div>
-    </div>
-  </div>
+  <div class="hero-photo"><img src="img/scene-rouge.jpg" alt="Deux danseuses enlacées sous une lumière rouge"></div>
+  <h1 class="display">TW<span class="o">Ø</span>FUS</h1>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="track">
-  <span>How are you?</span><span>Inner</span><span>Brut</span><span>Amer</span><span>First 2.0</span><span>Vannes</span><span>Palamós</span><span>Lyon</span><span>Paris</span>
-</div></div>
-
 <section class="manifesto">
-  <div class="bg-photo" aria-hidden="true" style="left:34%;--m:radial-gradient(ellipse 62% 78% at 56% 50%,#000 38%,transparent 80%)"><img src="img/duo-elan.jpg" alt=""></div>
+  <div class="bg-photo" aria-hidden="true" style="left:34%;--m:radial-gradient(ellipse 60% 56% at 56% 52%,#000 40%,transparent 100%)"><img src="img/duo-elan.jpg" alt=""></div>
   <div class="wrap">
     <p class="lbl red rv" style="margin-bottom:1.75rem">// Depuis 2019</p>
     <blockquote class="rv">Une gestuelle instinctive, <span class="glow">sauvage</span>, en quête d’états primitifs.</blockquote>
-    <div class="stats rv">
-      <div><strong>4</strong><span class="lbl">pièces au répertoire</span></div>
-      <div><strong>3</strong><span class="lbl">chorégraphes-interprètes</span></div>
-      <div><strong>FR · ES</strong><span class="lbl">Bretagne, Paris, Lyon, Catalogne</span></div>
-    </div>
   </div>
 </section>
-
-<div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
 
 <section class="sec" id="compagnie">
   <div class="wrap">
@@ -544,8 +478,6 @@ footer a:hover{color:var(--red)}
   </div>
 </section>
 
-<div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
-
 <section class="sec" id="contact">
   <div class="bg-photo" aria-hidden="true" style="left:40%;--o:.45;--m:radial-gradient(ellipse 60% 70% at 60% 55%,#000 30%,transparent 78%)"><img src="img/scene-rouge.jpg" alt=""></div>
   <div class="wrap contact-grid">
@@ -651,13 +583,8 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const store = {get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
 
-// Intro : la lumière s'allume, une fois par visite
-const intro = $("#intro");
-if (calm || store.get("tw-intro")) intro.classList.add("done");
-else { store.set("tw-intro","1"); setTimeout(()=>intro.classList.add("done"),900); }
 
 // Bandeau en boucle
-$("#track").innerHTML += $("#track").innerHTML;
 
 // ——— Projets ———
 const sujet = $("#sujet");
@@ -741,6 +668,7 @@ if (!fine) { // écrans tactiles : la bichromie s'efface quand l'image est bien 
 const head = $("#head"), prog = $("#progress");
 function onScroll(){
   head.classList.toggle("solid", scrollY > 40);
+  head.classList.toggle("hide", scrollY < innerHeight * .6);
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${h>0 ? scrollY/h : 0})`;
 }
@@ -773,15 +701,13 @@ Object.keys(LEVELS).forEach(id => floors.observe(document.getElementById(id)));
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {rootMargin:"0px 0px -8% 0px"});
 $$(".rv").forEach(el => io.observe(el));
 
-// Lueur et image flottante qui suivent le pointeur
-const spot = $("#spot");
+// Image flottante qui suit le pointeur
 if (fine) {
   let sx=innerWidth/2, sy=innerHeight/2, px=sx, py=sy, fx=sx, fy=sy;
-  addEventListener("pointermove", e => { px=e.clientX; py=e.clientY; if(!calm) spot.classList.add("on"); }, {passive:true});
+  addEventListener("pointermove", e => { px=e.clientX; py=e.clientY; }, {passive:true});
   (function loop(){
     const k = calm ? 1 : .14;
     sx += (px-sx)*k; sy += (py-sy)*k; fx += (px-fx)*k; fy += (py-fy)*k;
-    spot.style.transform = `translate(${sx}px,${sy}px)`;
     float.style.transform = `translate(calc(${fx}px - 50%),calc(${fy}px - 50%)) rotate(${calm?0:(px-fx)*.04}deg)`;
     requestAnimationFrame(loop);
   })();
