@@ -4,7 +4,7 @@ Site de la compagnie de danse contemporaine TWØFUS (Vannes). Une seule page, sa
 
 - `index.html` : toute la page (styles et script compris)
 - `img/` : photos de scène (© Garance Li, © Guy Coste) et visuels du dossier WELCOME (`welcome-*`, portraits)
-- `fonts/` : polices hébergées sur place (Chakra Petch, Archivo)
+- `fonts/` : polices hébergées sur place (Syncopate, Archivo)
 
 ## Mettre à jour
 Dans `index.html` :
