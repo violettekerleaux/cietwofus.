@@ -139,8 +139,14 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .marquee span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);vertical-align:.2em;margin:0 2.2em}
 @keyframes marq{to{transform:translateX(-50%)}}
 
+/* Photos fondues dans le noir : elles portent le design */
+.bg-photo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-photo img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:var(--m);mask-image:var(--m);opacity:var(--o,1)}
+.fade img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 66% 62% at 50% 46%,#000 35%,transparent 92%);mask-image:radial-gradient(ellipse 66% 62% at 50% 46%,#000 35%,transparent 92%)}
+@media (max-width:900px){.bg-photo{inset:0!important}.bg-photo img{opacity:calc(var(--o,1) * .45)}}
+
 /* Sections */
-section{position:relative;z-index:2}
+section{position:relative;z-index:2;isolation:isolate}
 .sec{padding:clamp(5rem,13vh,9rem) 0}
 .night{background:radial-gradient(55% 45% at 100% 0%,var(--violet-soft),transparent 70%),var(--night)}
 .rule{height:1px;background:linear-gradient(90deg,var(--red) 0 56px,var(--line) 56px)}
@@ -165,7 +171,8 @@ section{position:relative;z-index:2}
 .cap{position:absolute;left:.8rem;bottom:.8rem;z-index:4;background:rgba(0,0,0,.8);color:var(--white-2);padding:.35rem .6rem;font-size:.55rem}
 
 /* Manifeste */
-.manifesto{padding:clamp(5rem,14vh,10rem) 0}
+.manifesto{padding:clamp(5rem,14vh,10rem) 0;min-height:clamp(600px,96vh,960px);display:flex;align-items:center}
+.manifesto>.wrap{width:100%}
 .manifesto blockquote{font-family:var(--wide);font-weight:700;text-transform:uppercase;font-size:clamp(1.35rem,.8rem + 2.6vw,3.3rem);line-height:1.2;letter-spacing:.04em;max-width:22ch}
 .stats{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:960px}
 .stats div{border-top:1px solid var(--line);padding-top:1.1rem}
@@ -174,7 +181,7 @@ section{position:relative;z-index:2}
 
 /* Compagnie */
 .cie-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
-.cie-img{position:sticky;top:calc(var(--head) + 1.5rem);aspect-ratio:4/5}
+.cie-img{position:sticky;top:calc(var(--head) + 1rem);aspect-ratio:1/1;margin-left:calc(var(--pad) * -1)}
 .lead{font-size:clamp(1.3rem,1rem + 1.1vw,1.85rem);line-height:1.3;margin-bottom:1.25rem;font-weight:500}
 .cie-text>p+p{margin-top:1rem}
 .cie-text>p{color:var(--white-2)}
@@ -208,7 +215,8 @@ section{position:relative;z-index:2}
 .float{position:fixed;left:0;top:0;width:min(32vw,420px);aspect-ratio:4/3;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s}
 .float.on{opacity:1}
 .float .ph{width:100%;height:100%}
-.float img{position:absolute;inset:0}
+.float .ph{background:transparent}
+.float img{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%)}
 @media (hover:none),(pointer:coarse){.float{display:none}}
 
 /* Fiche */
@@ -217,7 +225,8 @@ dialog::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(6px)}
 dialog[open]{animation:open .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes open{from{opacity:0;transform:translateY(24px)}}
 .sheet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.sheet .ph{min-height:100%}
+.sheet .ph{min-height:100%;background:transparent}
+.sheet .ph img{-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 .sheet .ph img{position:absolute;inset:0}
 .sheet-body{padding:clamp(1.5rem,4vw,3.25rem);display:flex;flex-direction:column;gap:1.15rem}
 .sheet-body h3{font-size:clamp(1.8rem,4vw,3.4rem)}
@@ -243,6 +252,7 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.7,.2,1)}
 .gallery figure:nth-child(even){margin-top:3rem}
 
 /* Agenda */
+@media (min-width:1100px){#agenda .wrap>*{max-width:800px}}
 .next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--line);border-left:2px solid var(--red);background:linear-gradient(90deg,var(--violet-soft),transparent 60%);margin-bottom:3rem}
 .next h3{font-family:var(--wide);font-weight:700;text-transform:uppercase;font-size:clamp(1rem,.8rem + 1.1vw,1.6rem);letter-spacing:.06em;line-height:1.25}
 .next .lbl{color:var(--red);display:block;margin-bottom:.7rem}
@@ -265,7 +275,9 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.7,.2,1)}
 
 /* Stages */
 .stages-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
-.stages-grid h2{font-size:clamp(1.9rem,4.4vw,4.4rem)}
+.stages-grid h2{font-size:clamp(1.6rem,3.3vw,3.3rem);overflow-wrap:normal}
+.stage-img{aspect-ratio:4/5;margin-right:calc(var(--pad) * -1)}
+.stage-img img{object-position:50% 30%}
 .stack{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .stack .ph{aspect-ratio:3/4}
 .stack .ph:first-child{margin-top:4rem}
@@ -278,7 +290,7 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.7,.2,1)}
 
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
-.contact h2{font-size:clamp(2.1rem,5.6vw,5.6rem);margin:1.25rem 0 1.5rem}
+.contact h2{font-size:clamp(2.1rem,5.6vw,5.6rem);margin:2rem 0 1.5rem}
 .mail-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 .mail{font-size:clamp(1.15rem,.9rem + 1.2vw,1.9rem);font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);word-break:break-word;line-height:1.3;transition:color .2s}
 .mail:hover{color:var(--red)}
@@ -315,6 +327,8 @@ footer a:hover{color:var(--red)}
   .cie-img{position:relative;top:0;aspect-ratio:4/3}
   .sheet{grid-template-columns:minmax(0,1fr)}
   .sheet .ph{aspect-ratio:16/10;min-height:0}
+  .sheet .ph img{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+  .cie-img,.stage-img{margin-inline:calc(var(--pad) * -1)}
   .row{grid-template-columns:4.5rem minmax(0,1fr) 2.75rem;gap:.4rem 1rem}
   .row .n{display:none}
   .row .thumb{display:block;width:4.5rem;aspect-ratio:1;grid-row:1/3}
@@ -401,6 +415,7 @@ footer a:hover{color:var(--red)}
 </div></div>
 
 <section class="manifesto">
+  <div class="bg-photo" aria-hidden="true" style="left:34%;--m:radial-gradient(ellipse 62% 78% at 56% 50%,#000 38%,transparent 80%)"><img src="img/duo-elan.jpg" alt=""></div>
   <div class="wrap">
     <p class="lbl red rv" style="margin-bottom:1.75rem">// Depuis 2019</p>
     <blockquote class="rv">Une gestuelle instinctive, <span class="glow">sauvage</span>, en quête d’états primitifs.</blockquote>
@@ -424,8 +439,8 @@ footer a:hover{color:var(--red)}
       <p class="rv">Née d’une rencontre à l’école Cobosmika Seeds, en Catalogne, la compagnie s’est construite duo après duo.</p>
     </div>
     <div class="cie-grid">
-      <figure class="cie-img ph rv">
-        <img width="1080" height="810" src="img/bras-ouverts.jpg" alt="Une danseuse bras ouverts dans un faisceau, une autre allongée au sol" loading="lazy">
+      <figure class="cie-img fade rv">
+        <img width="1080" height="810" src="img/bras-ouverts.jpg" alt="Une danseuse bras ouverts dans un faisceau, une autre allongée au sol">
         
       </figure>
       <div class="cie-text">
@@ -467,6 +482,7 @@ footer a:hover{color:var(--red)}
 </section>
 
 <section class="sec night" id="creations">
+  <div class="bg-photo" aria-hidden="true" style="inset:0 0 30% 38%;--o:.55;--m:radial-gradient(ellipse 60% 70% at 62% 38%,#000 30%,transparent 78%)"><img src="img/trio-violet.jpg" alt=""></div>
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -486,24 +502,8 @@ footer a:hover{color:var(--red)}
   <div class="sheet" id="sheetBody"></div>
 </dialog>
 
-<section class="sec" aria-label="Images">
-  <div class="wrap gallery-head">
-    <p class="lbl rv" style="display:flex;gap:1.1rem;color:var(--mute)"><b class="red">//</b><span>Images de scène</span></p>
-    <div class="gallery-nav">
-      <button id="gPrev" aria-label="Images précédentes">←</button>
-      <button id="gNext" aria-label="Images suivantes">→</button>
-    </div>
-  </div>
-  <div class="gallery" id="gallery" tabindex="0" aria-label="Galerie de photos, défilement horizontal">
-    <figure class="ph" style="aspect-ratio:1066/1600"><img width="1066" height="1600" src="img/plongee-projecteurs.jpg" alt="Six danseuses vues d’en haut, chacune dans un cercle de lumière"></figure>
-    <figure class="ph" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/duo-elan.jpg" alt="Deux danseuses en plein élan"></figure>
-    <figure class="ph" style="aspect-ratio:800/533"><img width="800" height="533" src="img/trio-violet.jpg" alt="Trois danseuses alignées dans une lumière violette"></figure>
-    <figure class="ph" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/douche-de-lumiere.jpg" alt="Silhouette sous une douche de lumière"></figure>
-    <figure class="ph" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/scene-rouge.jpg" alt="Étreinte sous la lumière rouge"></figure>
-  </div>
-</section>
-
 <section class="sec night" id="agenda">
+  <div class="bg-photo" aria-hidden="true" style="left:52%;--o:.9;--m:radial-gradient(ellipse 62% 44% at 55% 52%,#000 45%,transparent 100%)"><img src="img/plongee-projecteurs.jpg" alt=""></div>
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -539,10 +539,7 @@ footer a:hover{color:var(--red)}
         </ul>
         <a href="#contact" class="btn fill rv" data-sujet="Stage / workshop">Organiser un stage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
-      <div class="stack rv">
-        <figure class="ph duo"><img src="https://static.wixstatic.com/media/a5f63d_561e0bf2d5cf4351a92419776f227730~mv2.jpg" alt="Workshop de la compagnie" loading="lazy"></figure>
-        <figure class="ph duo"><img src="https://static.wixstatic.com/media/a5f63d_afd9c9eb50114b8f849f474b96760d81~mv2.jpg" alt="Élèves en stage avec la compagnie" loading="lazy"></figure>
-      </div>
+      <figure class="stage-img fade rv"><img src="img/douche-de-lumiere.jpg" alt="Silhouette sous une douche de lumière" width="1080" height="810"></figure>
     </div>
   </div>
 </section>
@@ -550,6 +547,7 @@ footer a:hover{color:var(--red)}
 <div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
 
 <section class="sec" id="contact">
+  <div class="bg-photo" aria-hidden="true" style="left:40%;--o:.45;--m:radial-gradient(ellipse 60% 70% at 60% 55%,#000 30%,transparent 78%)"><img src="img/scene-rouge.jpg" alt=""></div>
   <div class="wrap contact-grid">
     <div>
       <p class="lbl" style="display:flex;gap:1.1rem;color:var(--mute)"><b class="red">−5</b><span>Contact</span></p>
@@ -733,10 +731,7 @@ $("#filters").addEventListener("click", e => { const b = e.target.closest("butto
 $("#more").addEventListener("click", () => { showAll = !showAll; renderBoard(); });
 renderBoard();
 
-// ——— Galerie ———
-const gal = $("#gallery"), step = () => Math.max(280, gal.clientWidth * .6);
-$("#gPrev").addEventListener("click", () => gal.scrollBy({left:-step(), behavior:"smooth"}));
-$("#gNext").addEventListener("click", () => gal.scrollBy({left:step(), behavior:"smooth"}));
+// ——— Photos en bichromie (écrans tactiles) ———
 if (!fine) { // écrans tactiles : la bichromie s'efface quand l'image est bien visible
   const rev = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), {threshold:.7});
   $$(".duo").forEach(el => rev.observe(el));
