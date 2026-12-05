@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .lbl{font-family:var(--title);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
 .red{color:var(--coral)}
 /* Grain discret */
-body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
@@ -58,6 +58,21 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .fade{-webkit-mask-image:radial-gradient(ellipse 66% 62% at 50% 46%,#000 38%,transparent 92%);mask-image:radial-gradient(ellipse 66% 62% at 50% 46%,#000 38%,transparent 92%)}
 .fade img{width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.bg-photo{inset:0!important;opacity:calc(var(--o,1) * .5)}}
+/* Trame de sérigraphie sur les photos */
+.dt::before,.bg-photo:not(.dt)::after,.print::after,.hero-photo::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(circle,rgba(10,10,48,.42) 0 .7px,transparent 1.1px) 0 0/3px 3px;mix-blend-mode:multiply}
+/* Gaffer : bouts de scotch aux bords déchirés */
+.tape{position:absolute;z-index:6;width:clamp(72px,8vw,118px);height:26px;background:rgba(236,232,220,.85);box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none;
+  clip-path:polygon(2% 0,98% 5%,100% 25%,97% 48%,100% 72%,98% 100%,3% 95%,0 74%,3% 50%,0 26%)}
+.tape.red{background:rgba(211,0,28,.9)}
+.tape.tl{top:-11px;left:-18px;transform:rotate(-30deg)}
+.tape.tr{top:-9px;right:-18px;transform:rotate(26deg)}
+.tape.br{bottom:-10px;right:-16px;transform:rotate(-22deg)}
+.tape.bl{bottom:-12px;left:-14px;transform:rotate(18deg)}
+@media (max-width:600px){.tape.tr,.tape.br{right:-4px}.tape.tl,.tape.bl{left:-4px}}
+/* Tirages épinglés */
+.print{position:relative;background:var(--deep);box-shadow:0 18px 40px rgba(5,5,30,.55)}
+.print img{width:100%;height:100%;object-fit:cover}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 </style>
@@ -122,7 +137,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.04);animation:breathe 22s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.11) translateY(-1.5%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,20,84,.55) 0%,rgba(19,20,84,0) 30%,rgba(19,20,84,.1) 60%,var(--bg) 100%)}
-.hero h1{font-size:clamp(3.6rem,17vw,17rem);text-align:center;padding-bottom:clamp(2rem,7vh,4.5rem);line-height:.9}
+.hero h1{font-size:clamp(4.4rem,23vw,24rem);text-align:center;line-height:.8;margin-bottom:-.14em;white-space:nowrap;text-shadow:-5px 2px 0 var(--pink),5px -2px 0 var(--green)}
 </style>
 <section class="hero" id="accueil">
   <div class="hero-photo"><img src="img/welcome-bras.jpg" alt="Les deux danseuses, bras tendus, sous les projecteurs"></div>
@@ -134,7 +149,8 @@ section{position:relative;z-index:2;isolation:isolate}
 .sec{padding:clamp(5rem,13vh,9rem) 0}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
 .sec-head .label{display:flex;gap:1rem;color:var(--mute);margin-bottom:1rem}
-.sec-head .label b{color:var(--coral)}
+.sec-head .label b,p.lbl>b.red{display:inline-block;background:var(--red);color:var(--white);padding:.12rem .6rem;transform:rotate(-3deg);
+  clip-path:polygon(2% 0,98% 6%,100% 30%,97% 55%,100% 80%,98% 100%,2% 94%,0 70%,3% 45%,0 20%)}
 .sec-head h2{font-size:clamp(2.6rem,8vw,7.5rem)}
 .sec-head p{max-width:40ch;color:var(--white-2)}
 .deep{background:var(--deep)}
@@ -154,7 +170,12 @@ section{position:relative;z-index:2;isolation:isolate}
 <style>
 .welcome{padding:clamp(5rem,13vh,9rem) 0;background:var(--deep)}
 .welcome-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.welcome-img{aspect-ratio:3/4;max-height:82vh;margin-left:calc(var(--pad) * -1)}
+.collage{position:relative;padding:1rem 16% 12% 0}
+.collage .p1{aspect-ratio:3/4;transform:rotate(-2.5deg);z-index:2}
+.collage .p2{position:absolute;right:0;bottom:0;width:42%;aspect-ratio:5/6;transform:rotate(3.5deg);z-index:3}
+.stamp{position:absolute;left:4%;bottom:9%;z-index:7;transform:rotate(-10deg);border:3px double var(--coral);color:var(--coral);padding:.5rem .8rem;
+  font-family:var(--title);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(.8rem,1.1vw,1rem);line-height:1.15;text-align:center;background:rgba(12,12,58,.35);
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.55) 75%,#000 90%);mask-image:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.55) 75%,#000 90%)}
 .welcome h2{font-size:clamp(3rem,7vw,7rem);margin:.6rem 0 1.4rem}
 .welcome .kicker{display:flex;gap:.6rem 1.4rem;flex-wrap:wrap;color:var(--white-2)}
 .welcome .kicker b{color:var(--coral);font-weight:600}
@@ -162,11 +183,15 @@ section{position:relative;z-index:2;isolation:isolate}
 .welcome p.txt{color:var(--white-2);max-width:52ch}
 .welcome p.txt+p.txt{margin-top:.9rem}
 .welcome .btns{margin-top:2rem}
-@media (max-width:900px){.welcome-grid{grid-template-columns:minmax(0,1fr)}.welcome-img{margin-inline:calc(var(--pad) * -1);max-height:70vh}}
+@media (max-width:900px){.welcome-grid{grid-template-columns:minmax(0,1fr)}.collage{max-width:520px;margin:0 auto 1rem}}
 </style>
 <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
   <div class="wrap welcome-grid">
-    <figure class="welcome-img fade rv"><img src="img/welcome-cri.jpg" alt="WELCOME : les deux interprètes, l’une crie" width="577" height="770"></figure>
+    <div class="collage rv">
+      <figure class="print p1"><img src="img/welcome-cri.jpg" alt="WELCOME : les deux interprètes, l’une crie" width="577" height="770"><i class="tape tl" aria-hidden="true"></i><i class="tape tr" aria-hidden="true"></i></figure>
+      <figure class="print p2"><img src="img/welcome-scene.jpg" alt="WELCOME : le duo sous les projecteurs" width="1206" height="1449" loading="lazy"><i class="tape red tr" aria-hidden="true"></i><i class="tape bl" aria-hidden="true"></i></figure>
+      <span class="stamp" aria-hidden="true">Adhésion<br>ou résistance</span>
+    </div>
     <div>
       <p class="lbl red rv">Nouvelle création · 2027-2028</p>
       <h2 class="display rv" id="welcomeTitle">Welcome</h2>
@@ -196,7 +221,10 @@ section{position:relative;z-index:2;isolation:isolate}
 .cie-intro .txt p+p{margin-top:1rem}
 .cie-intro .txt p{color:var(--white-2)}
 .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4rem)}
-.person figure{aspect-ratio:4/5;overflow:hidden;margin-bottom:1.25rem;background:var(--deep)}
+.pin{position:relative;margin-bottom:1.75rem}
+.person:nth-child(1) .pin{transform:rotate(-1.6deg)}
+.person:nth-child(2) .pin{transform:rotate(1.3deg);margin-top:2.5rem}
+.person figure{aspect-ratio:4/5;overflow:hidden;background:var(--deep)}
 .person figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .person:hover figure img{transform:scale(1.03)}
 .person h3{font-size:clamp(1.7rem,3vw,2.6rem)}
@@ -206,7 +234,7 @@ section{position:relative;z-index:2;isolation:isolate}
 .third{margin-top:clamp(2.5rem,6vh,4rem);padding-top:1.5rem;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:.5rem 2rem;align-items:baseline}
 .third h3{font-size:1.7rem}
 .third p{color:var(--white-2)}
-@media (max-width:900px){.cie-intro,.people{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.cie-intro,.people{grid-template-columns:minmax(0,1fr)}.person:nth-child(2) .pin{margin-top:0}}
 @media (max-width:600px){.third{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="compagnie">
@@ -227,14 +255,14 @@ section{position:relative;z-index:2;isolation:isolate}
     </div>
     <div class="people">
       <article class="person rv">
-        <figure><img src="img/portrait-mailee.jpg" alt="Portrait de Maïlee Mouttou" loading="lazy" width="1201" height="1800"></figure>
+        <div class="pin"><figure class="print"><img src="img/portrait-mailee.jpg" alt="Portrait de Maïlee Mouttou" loading="lazy" width="1201" height="1800"></figure><i class="tape tl" aria-hidden="true"></i><i class="tape red br" aria-hidden="true"></i></div>
         <h3 class="display">Maïlee Mouttou</h3>
         <p class="role lbl">Chorégraphe · interprète</p>
         <p>Originaire de Bretagne, elle se forme en Espagne et intègre la compagnie junior Cobosmika, où elle travaille avec plusieurs chorégraphes internationaux. Elle danse ensuite dans <em>Everything That’s Left</em> (Sita Ostheimer Company), <em>CHIROPTERA</em> de Damien Jalet à l’Opéra de Paris et <em>SYNCHRONICITY</em>, de Maud Le Pladec, pour la cérémonie d’ouverture des Jeux olympiques. Elle travaille aussi avec la compagnie Humanhood.</p>
         <p>Elle enseigne à la formation professionnelle Cobosmika Seed’s et au Centre des Arts Vivants, à Paris.</p>
       </article>
       <article class="person rv">
-        <figure><img src="img/portrait-fanny.jpg" alt="Portrait de Fanny Laï" loading="lazy" width="1012" height="1521"></figure>
+        <div class="pin"><figure class="print"><img src="img/portrait-fanny.jpg" alt="Portrait de Fanny Laï" loading="lazy" width="1012" height="1521"></figure><i class="tape tr" aria-hidden="true"></i></div>
         <h3 class="display">Fanny Laï</h3>
         <p class="role lbl">Chorégraphe · interprète</p>
         <p>Originaire de Paris, elle débute en sport-études à l’Académie Américaine de Danse de Paris, puis rejoint le centre de formation Alvin Ailey à New York et la compagnie junior Cobosmika Seed’s en Espagne. Elle danse ensuite avec In Motus, Humanhood et la Sita Ostheimer Company, et participe à des projets publicitaires et de cinéma.</p>
@@ -255,7 +283,8 @@ section{position:relative;z-index:2;isolation:isolate}
 .row:hover::after,.row:focus-visible::after{transform:scaleX(1)}
 .row .n{color:var(--mute)}
 .row .t{font-size:clamp(1.9rem,6vw,5.4rem);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.row:hover .t,.row:focus-visible .t{transform:translateX(.6rem)}
+.row:hover .t,.row:focus-visible .t{transform:translateX(.6rem);animation:glitch .5s steps(2) infinite}
+@keyframes glitch{0%{text-shadow:-.06em .03em 0 var(--pink),.06em -.02em 0 var(--green)}50%{text-shadow:.05em -.02em 0 var(--pink),-.05em .03em 0 var(--green)}100%{text-shadow:-.035em .02em 0 var(--pink),.035em -.015em 0 var(--green)}}
 .row .meta{color:var(--white-2);text-align:right}
 .row .meta em{font-style:normal;display:inline-block;background:var(--red);color:var(--white);padding:.1rem .5rem;margin-top:.35rem}
 .row .go{width:2.75rem;height:2.75rem;border:2px solid var(--line);display:grid;place-items:center;transition:all .25s}
