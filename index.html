@@ -61,7 +61,9 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 
 /* ——— En-tête ——— */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-.head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;transition:background .35s,border-color .35s,opacity .4s,transform .4s;border-bottom:1px solid transparent}
+.head.hide{opacity:0;transform:translateY(-100%);pointer-events:none}
+.head.hide:focus-within,.menu-open .head.hide{opacity:1;transform:none;pointer-events:auto}
 .head.solid{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
 .logo{font-family:var(--wide);font-weight:700;font-size:1.05rem;letter-spacing:.18em;text-decoration:none;white-space:nowrap;flex-shrink:0}
@@ -91,7 +93,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 }
 
 /* ——— Ouverture ——— */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--black);isolation:isolate}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:var(--black);isolation:isolate}
 .hero-photo{position:absolute;inset:0;z-index:-3}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 40%;filter:contrast(1.15) saturate(1.2);transform:scale(1.05);animation:breathe 22s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.13) translateY(-1.5%)}}
@@ -109,7 +111,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .live{display:inline-flex;align-items:center;gap:.7rem}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--glow);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
-.hero h1{font-size:clamp(2.6rem,13.5vw,15rem);line-height:.95;letter-spacing:.01em;margin-left:-.04em}
+.hero h1{position:relative;font-size:clamp(2.6rem,13vw,14rem);line-height:.95;letter-spacing:.02em;text-align:center;width:100%;padding:0 var(--pad) clamp(2.5rem,8vh,5rem)}
 .hero h1 .o{color:var(--red);text-shadow:0 0 18px rgba(167,122,230,.75),0 0 60px rgba(124,77,200,.45);animation:neon 5s steps(1) infinite}
 @keyframes neon{0%,61%,63%,66%,100%{opacity:1}62%{opacity:.35}65%{opacity:.5}}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-top:clamp(1.25rem,3vw,2.25rem)}
@@ -385,7 +387,7 @@ footer a:hover{color:var(--red)}
 <div class="spot" id="spot" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="head" id="head">
+<header class="head hide" id="head">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="TWØFUS, retour en haut">TW<span>Ø</span>FUS</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
@@ -401,24 +403,10 @@ footer a:hover{color:var(--red)}
 
 <main id="top">
 
-<section class="hero">
+<section class="hero" id="accueil">
   <div class="hero-photo"><img width="1080" height="810" src="img/duo-elan.jpg" alt="Deux danseuses en plein élan, tenues violettes"></div>
-  <div class="fog"></div>
-  <div class="tube" aria-hidden="true"><i></i></div>
-  <div class="cone" aria-hidden="true"></div>
-  <span class="credit lbl">© Garance Li</span>
-  <span class="scroll-hint lbl" aria-hidden="true">Descendre</span>
-  <div class="wrap">
-    <div class="kicker lbl"><span class="live">Compagnie de danse contemporaine</span><span>Vannes · Bretagne</span></div>
-    <h1 class="display">TW<span class="o">Ø</span>FUS</h1>
-    <div class="hero-row">
-      <p>Des corps qui cherchent l’instinct, presque sauvages, entre contrôle et abandon.</p>
-      <div class="btns">
-        <a href="#creations" class="btn fill">Les projets <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-        <a href="#contact" class="btn ghost" data-sujet="Programmation d’une pièce">Programmer la compagnie</a>
-      </div>
-    </div>
-  </div>
+  <div class="fog" aria-hidden="true"></div>
+  <h1 class="display">TW<span class="o">Ø</span>FUS</h1>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track">
@@ -820,6 +808,7 @@ if (!fine) { // écrans tactiles : la bichromie s'efface quand l'image est bien 
 const head = $("#head"), prog = $("#progress");
 function onScroll(){
   head.classList.toggle("solid", scrollY > 40);
+  head.classList.toggle("hide", scrollY < innerHeight * .6);
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${h>0 ? scrollY/h : 0})`;
 }
