@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TWØFUS · Compagnie de danse contemporaine · Vannes</title>
+<meta name="description" content="TWØFUS, compagnie de danse contemporaine basée à Vannes (Bretagne). Créations, agenda, stages et workshops.">
+<meta property="og:title" content="TWØFUS · Compagnie de danse contemporaine">
+<meta property="og:description" content="Une danse instinctive, presque sauvage, en quête d'états primitifs. Créations, agenda, stages.">
+<meta property="og:image" content="https://static.wixstatic.com/media/a5f63d_23f632f60a934e25a00903ba69615a3e~mv2.jpeg">
+<meta name="theme-color" content="#11100e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<style>
+:root{
+  --ink:#11100e; --ink-2:#1b1916; --bone:#ece6da; --bone-2:#d9d1c2;
+  --mute:#8f887c; --rust:#d4552f; --rust-2:#b8441f;
+  --line:rgba(236,230,218,.14);
+  --sans:'Archivo Variable', system-ui, sans-serif;
+  --serif:'Instrument Serif', Georgia, serif;
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --pad:clamp(1.25rem, 4vw, 3.5rem);
+  --max:1320px;
+  --head:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:clamp(1rem,.95rem + .2vw,1.075rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--rust);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.display{overflow-wrap:break-word;font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+.serif{font-family:var(--serif);font-weight:400}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.eyebrow b{color:var(--rust);font-weight:600}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+
+/* ——— En-tête ——— */
+.head{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;transition:background .35s, border-color .35s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
+.head.solid{background:rgba(17,16,14,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
+.logo{font-family:var(--display);font-weight:400;font-size:1.65rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.logo span{color:var(--rust)}
+.nav{display:flex;gap:clamp(1rem,2.2vw,2.25rem);align-items:center;list-style:none}
+.nav a{text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;position:relative;padding:.35rem 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--rust);transition:right .3s}
+.nav a:hover::after,.nav a.on::after{right:0}
+.nav .cta{border:1px solid var(--bone);padding:.55rem 1rem;border-radius:999px}
+.nav .cta::after{display:none}
+.nav .cta:hover{background:var(--bone);color:var(--ink)}
+.burger{display:none;background:none;border:0;color:var(--bone);width:44px;height:44px;cursor:pointer;position:relative;flex-shrink:0}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .3s, top .3s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
+.menu-open .burger i:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:1.4rem;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .3s;padding:var(--head) var(--pad) 2rem}
+  .menu-open .nav{opacity:1;pointer-events:auto}
+  .nav a{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,11vw,3.6rem);letter-spacing:0}
+  .nav .cta{border:0;padding:.35rem 0;color:var(--rust)}
+  .menu-open{overflow:hidden}
+  .menu-open .head{background:var(--ink)}
+}
+
+/* ——— Ouverture ——— */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink-2)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transform:scale(1.06);animation:breathe 18s ease-in-out infinite alternate;filter:grayscale(.25) contrast(1.05)}
+@keyframes breathe{to{transform:scale(1.14) translateY(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,14,.55) 0%,rgba(17,16,14,0) 28%,rgba(17,16,14,.15) 50%,rgba(17,16,14,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(2rem,6vh,4.5rem)}
+.hero h1{font-size:clamp(5rem,23vw,21rem);margin-left:-.04em}
+.hero h1 span{color:var(--rust)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-top:1.25rem}
+.hero p.eyebrow{max-width:none;font-size:.75rem;margin-bottom:clamp(1rem,3vw,2.5rem)}
+.hero .hero-row p{max-width:34ch;font-size:clamp(1.05rem,1rem + .5vw,1.35rem);line-height:1.45}
+.hero p .it{font-size:1.15em}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;border-radius:999px;text-decoration:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid var(--bone);transition:background .25s,color .25s,border-color .25s;white-space:nowrap;cursor:pointer;font-family:var(--sans)}
+.btn.fill{background:var(--rust);border-color:var(--rust);color:var(--ink)}
+.btn.fill:hover{background:var(--bone);border-color:var(--bone)}
+.btn.ghost{background:transparent;color:var(--bone)}
+.btn.ghost:hover{background:var(--bone);color:var(--ink)}
+.btn svg{width:1em;height:1em;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* ——— Manifeste ——— */
+.manifesto{padding:clamp(5rem,14vh,10rem) 0;border-bottom:1px solid var(--line)}
+.manifesto blockquote{font-family:var(--serif);font-size:clamp(2rem,1.2rem + 3.6vw,4.6rem);line-height:1.08;max-width:20ch;letter-spacing:-.01em}
+.manifesto blockquote em{color:var(--rust)}
+.manifesto .meta{margin-top:2.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:900px}
+.manifesto .meta div{border-top:1px solid var(--line);padding-top:1rem}
+.manifesto .meta strong{display:block;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1}
+.manifesto .meta span{color:var(--mute);font-size:.9rem}
+
+/* ——— Sections ——— */
+section{position:relative}
+.sec{padding:clamp(4.5rem,12vh,8.5rem) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
+.sec-head h2{font-size:clamp(3.2rem,10vw,8.5rem);margin-top:.6rem}
+.sec-head p{max-width:42ch;color:var(--bone-2)}
+.light{background:var(--bone);color:var(--ink)}
+.light .eyebrow{color:#6d665b}
+.light .sec-head p{color:#3d3a34}
+
+/* Compagnie */
+.cie-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.cie-img{position:sticky;top:calc(var(--head) + 1.5rem);aspect-ratio:4/5;overflow:hidden;background:#cfc6b6}
+.cie-img img{width:100%;height:100%;object-fit:cover}
+.cie-img figcaption{position:absolute;left:1rem;bottom:1rem;background:var(--ink);color:var(--bone);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .7rem}
+.lead{font-family:var(--serif);font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);line-height:1.2;margin-bottom:1.5rem}
+.cie-text p+p{margin-top:1rem}
+.people{margin-top:3rem;border-top:1px solid rgba(17,16,14,.2)}
+.person{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.5rem;padding:1.4rem 0;border-bottom:1px solid rgba(17,16,14,.2)}
+.person h3{font-family:var(--display);font-weight:400;font-size:2rem;text-transform:uppercase;line-height:1;min-width:6.5ch}
+.person .role{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rust-2);font-weight:600;margin-bottom:.35rem}
+.person p{font-size:.95rem;color:#3d3a34}
+.timeline{margin-top:3rem;list-style:none;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.85rem 0;border-top:1px solid rgba(17,16,14,.2);font-size:.95rem}
+.timeline time{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--rust-2)}
+
+/* Créations */
+.works{display:grid;gap:clamp(4rem,10vh,7rem)}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.work:nth-child(even){grid-template-columns:1fr 1.25fr}
+.work:nth-child(even) .work-img{order:2}
+.work-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--ink-2)}
+.work-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.35)}
+.work:hover .work-img img{transform:scale(1.04);filter:grayscale(0)}
+.badge{position:absolute;top:1rem;left:1rem;background:var(--rust);color:var(--ink);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.4rem .7rem}
+.work-num{font-family:var(--serif);font-style:italic;color:var(--rust);font-size:1.4rem}
+.work h3{font-size:clamp(3rem,7vw,6rem);margin:.25rem 0 .75rem}
+.work .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.tag{border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:.78rem;letter-spacing:.06em;color:var(--bone-2);white-space:nowrap}
+.work p{color:var(--bone-2);max-width:52ch}
+.credits{margin-top:1.25rem;font-size:.88rem;color:var(--mute);display:grid;gap:.35rem}
+.credits b{color:var(--bone);font-weight:500}
+
+/* Agenda */
+.agenda-top{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:end;margin-bottom:2rem}
+.next{border:1px solid rgba(17,16,14,.25);padding:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:3rem}
+.next h3{font-family:var(--serif);font-size:clamp(1.4rem,1.1rem + 1vw,2rem);font-weight:400;line-height:1.15}
+.next .eyebrow{display:block;margin-bottom:.35rem}
+.light .btn.ghost{border-color:var(--ink);color:var(--ink)}
+.light .btn.ghost:hover{background:var(--ink);color:var(--bone)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters button{font-family:var(--sans);background:transparent;border:1px solid rgba(17,16,14,.3);color:var(--ink);border-radius:999px;padding:.5rem 1rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.filters button:hover{border-color:var(--ink)}
+.year{display:grid;grid-template-columns:8rem 1fr;gap:1.5rem;border-top:2px solid var(--ink);padding-top:1rem;margin-top:2.5rem}
+.year>h3{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.9}
+.dates{list-style:none}
+.date{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid rgba(17,16,14,.15)}
+.date .m{font-weight:600;text-transform:capitalize;font-size:.95rem}
+.date .lieu{font-size:1rem}
+.date .lieu small{display:block;color:#6d665b;font-size:.85rem}
+.date .piece{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-align:right}
+.kind{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.15rem .45rem;margin-right:.5rem;vertical-align:.12em;border:1px solid currentColor}
+.kind.rep{color:var(--rust-2)}
+.kind.res{color:#6d665b}
+.also{margin-top:2.5rem;font-size:.92rem;color:#3d3a34}
+
+/* Stages */
+.stages-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stack figure{overflow:hidden;background:var(--ink-2);aspect-ratio:3/4}
+.stack figure:first-child{margin-top:3rem}
+.stack img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.offers{list-style:none;margin:2rem 0 2.25rem;border-top:1px solid var(--line)}
+.offers li{padding:1.25rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2.5rem 1fr;gap:1rem}
+.offers li span{font-family:var(--serif);font-style:italic;color:var(--rust);font-size:1.3rem;line-height:1.2}
+.offers h3{font-size:1.05rem;font-weight:600;margin-bottom:.2rem}
+.offers p{color:var(--bone-2);font-size:.95rem}
+
+/* Contact */
+.contact{background:var(--rust);color:var(--ink)}
+.contact .eyebrow{color:rgba(17,16,14,.65)}
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.contact h2{font-size:clamp(3.4rem,11vw,9rem);margin:.5rem 0 1.5rem}
+.mail{font-family:var(--serif);font-size:clamp(1.4rem,1rem + 2vw,2.6rem);text-decoration:none;border-bottom:2px solid var(--ink);word-break:break-word;line-height:1.3}
+.mail:hover{color:var(--bone);border-color:var(--bone)}
+.socials{margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.socials a{text-decoration:none;border-bottom:1px solid}
+form{display:grid;gap:1rem;background:var(--ink);color:var(--bone);padding:clamp(1.25rem,3vw,2.25rem)}
+form h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:.25rem}
+label{display:grid;gap:.4rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+input,select,textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--bone);background:transparent;border:0;border-bottom:1px solid var(--line);padding:.6rem 0;border-radius:0;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--bone) 50%),linear-gradient(135deg,var(--bone) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--ink)}
+textarea{min-height:7.5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rust)}
+form .btn{justify-self:start;margin-top:.5rem}
+.form-note{font-size:.8rem;color:var(--mute)}
+
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));font-size:.85rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--bone)}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ——— Responsive ——— */
+@media (max-width:900px){
+  .cie-grid,.stages-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .cie-img{position:relative;top:0;aspect-ratio:4/3}
+  .work,.work:nth-child(even){grid-template-columns:1fr}
+  .work:nth-child(even) .work-img{order:0}
+  .agenda-top{grid-template-columns:1fr}
+  .year{grid-template-columns:1fr;gap:.5rem}
+}
+@media (max-width:600px){
+  :root{--head:64px}
+  .hero-row{flex-direction:column;align-items:stretch}
+  .btns{flex-direction:column}
+  .btn{justify-content:center}
+  .date{grid-template-columns:1fr;gap:.2rem}
+  .date .piece{text-align:left}
+  .person{grid-template-columns:1fr}
+  .stack figure:first-child{margin-top:1.5rem}
+  .timeline li{grid-template-columns:4.25rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="head" id="head">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="TWØFUS, retour en haut">TW<span>Ø</span>FUS</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <ul class="nav" id="nav">
+      <li><a href="#compagnie">Compagnie</a></li>
+      <li><a href="#creations">Créations</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#stages">Stages</a></li>
+      <li><a href="#contact" class="cta">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <img src="https://static.wixstatic.com/media/a5f63d_23f632f60a934e25a00903ba69615a3e~mv2.jpeg" alt="Les danseuses de la compagnie TWØFUS en scène" fetchpriority="high">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--bone-2)">Compagnie de danse contemporaine · <b>Vannes, Bretagne</b></p>
+    <h1 class="display">Tw<span>ø</span>fus</h1>
+    <div class="hero-row">
+      <p>Des corps qui cherchent l’instinct, <span class="it">presque sauvages</span>, entre contrôle et abandon.</p>
+      <div class="btns">
+        <a href="#creations" class="btn fill">Les créations <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <a href="#contact" class="btn ghost">Programmer la compagnie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p class="eyebrow rv" style="margin-bottom:1.5rem">Depuis 2019</p>
+    <blockquote class="rv">Une gestuelle instinctive, <em>sauvage</em>, en quête d’états primitifs.</blockquote>
+    <div class="meta rv">
+      <div><strong>4</strong><span>pièces au répertoire</span></div>
+      <div><strong>3</strong><span>chorégraphes-interprètes</span></div>
+      <div><strong>FR · ES</strong><span>entre la Bretagne, Paris, Lyon et la Catalogne</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="compagnie">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">01 · <b>La compagnie</b></p>
+        <h2 class="display rv">Two of us</h2>
+      </div>
+      <p class="rv">Née d’une rencontre à l’école Cobosmika Seeds, en Catalogne, la compagnie s’est construite duo après duo.</p>
+    </div>
+    <div class="cie-grid">
+      <figure class="cie-img rv">
+        <img src="https://static.wixstatic.com/media/a5f63d_4d38f35d57b245348f2fd8ae61adcf75~mv2.jpg" alt="Maïlee et Fanny, fondatrices de la compagnie" loading="lazy">
+        <figcaption>Maïlee &amp; Fanny</figcaption>
+      </figure>
+      <div class="cie-text">
+        <p class="lead rv">Maïlee et Fanny ont d’abord dansé pour d’autres chorégraphes avant d’écrire leur propre répertoire.</p>
+        <p class="rv">Leur langage part du corps avant de partir de l’idée&nbsp;: une danse directe, physique, qui laisse remonter ce qu’on tait d’habitude. En 2023, Maureen les rejoint et y crée son solo <em>BRUT</em>. Aujourd’hui, la compagnie travaille entre la Bretagne, Paris, Lyon et Palamós, en Espagne.</p>
+
+        <div class="people">
+          <div class="person rv">
+            <h3>Maïlee</h3>
+            <div>
+              <p class="role">Cofondatrice · chorégraphe · interprète</p>
+              <p>Formée en Bretagne puis en Espagne au sein de la junior compagnie Cobosmika. Interprète dans <em>CHIROPTERA</em> de Damien Jalet à l’Opéra de Paris et dans <em>SYNCHRONICITY</em>, de Maud Le Pladec, pour la cérémonie d’ouverture des Jeux olympiques de Paris. Elle a aussi enseigné à Cobosmika Seeds.</p>
+            </div>
+          </div>
+          <div class="person rv">
+            <h3>Fanny</h3>
+            <div>
+              <p class="role">Cofondatrice · chorégraphe · interprète</p>
+              <p>Formée elle aussi à Cobosmika Seeds, elle cosigne avec Maïlee les pièces de la compagnie, de <em>DUET</em> à <em>HOW ARE YOU?</em></p>
+            </div>
+          </div>
+          <div class="person rv">
+            <h3>Maureen</h3>
+            <div>
+              <p class="role">Chorégraphe · interprète · depuis 2023</p>
+              <p>Autrice et interprète du solo <em>BRUT</em>, elle prépare aujourd’hui <em>AMER</em>, un duo pour le jeune public.</p>
+            </div>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="rv"><time>2019</time><span>Premier duo, <em>DUET</em>.</span></li>
+          <li class="rv"><time>2022</time><span><em>FIRST</em>, présenté au festival ONADANCE.</span></li>
+          <li class="rv"><time>2023</time><span>Naissance officielle de la compagnie, arrivée de Maureen et création de <em>BRUT</em>.</span></li>
+          <li class="rv"><time>2025</time><span>Création pour 22 danseurs à Cobosmika Seeds (mars), puis première de <em>HOW ARE YOU?</em> à Palamós (octobre).</span></li>
+          <li class="rv"><time>Ensuite</time><span><em>FIRST 2.0</em> pour six danseuses et <em>AMER</em>, en cours de création.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="creations">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">02 · <b>Créations</b></p>
+        <h2 class="display rv">Répertoire</h2>
+      </div>
+      <p class="rv">Quatre pièces, du solo à la pièce de groupe, disponibles en diffusion. Teasers et dossiers artistiques sur demande.</p>
+    </div>
+
+    <div class="works">
+      <article class="work rv">
+        <div class="work-img"><img src="https://static.wixstatic.com/media/a5f63d_74105a2998ee44c6a91dffc9486b9542~mv2.jpg" alt="HOW ARE YOU?, pièce pour six danseuses" loading="lazy"></div>
+        <div>
+          <span class="work-num">i.</span>
+          <h3 class="display">How are you?</h3>
+          <div class="tags"><span class="tag">Pièce de groupe</span><span class="tag">6 interprètes</span><span class="tag">55&nbsp;min</span><span class="tag">Création 2025</span></div>
+          <p>Une pièce sur la santé mentale, ce terrain de tensions qu’on ne voit pas&nbsp;: la pression sociale, l’anxiété, la vulnérabilité, la manière dont on se construit. Tout commence par un rituel social presque machinal, puis le vernis craque et laisse apparaître ce qui se passe à l’intérieur.</p>
+          <div class="credits">
+            <span><b>Chorégraphie</b> Maïlee Mouttou, Fanny Laï</span>
+            <span><b>Interprètes</b> Anouk Mouttou, Prunelle Dienis Meulien, Elisa Picq, Mina Nechar, Maïlee Mouttou, Fanny Laï</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work rv">
+        <div class="work-img"><img src="https://static.wixstatic.com/media/a5f63d_64b10842475140a299e66bb757122110~mv2.jpg" alt="INNER, duo de Maïlee Mouttou et Fanny Laï" loading="lazy"></div>
+        <div>
+          <span class="work-num">ii.</span>
+          <h3 class="display">Inner</h3>
+          <div class="tags"><span class="tag">Duo</span><span class="tag">25&nbsp;min</span></div>
+          <p>Deux corps qui oscillent entre contrôle et instinct, résistance et lâcher-prise, fusion et séparation. Le duo traverse la chute, l’élan, puis la reconstruction.</p>
+          <div class="credits">
+            <span><b>Chorégraphie et interprétation</b> Maïlee Mouttou, Fanny Laï</span>
+            <span><b>Soutiens</b> Cobosmika, ville de Palamós, théâtre La Gorga (Espagne)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work rv">
+        <div class="work-img"><img src="https://static.wixstatic.com/media/a5f63d_9ca3dfb3f2e440de957aaf808c016f64~mv2.jpeg" alt="BRUT, solo de Maureen Mouttou" loading="lazy"></div>
+        <div>
+          <span class="work-num">iii.</span>
+          <h3 class="display">Brut</h3>
+          <div class="tags"><span class="tag">Solo</span><span class="tag">25&nbsp;min</span><span class="tag">Création 2023</span></div>
+          <p>Un solo intime et introspectif. Un corps aux prises avec ses émotions, ses dilemmes et les schémas qu’on lui a appris, jusqu’à s’y confronter de face.</p>
+          <div class="credits">
+            <span><b>Chorégraphie et interprétation</b> Maureen Mouttou</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="work rv">
+        <div class="work-img"><span class="badge">En création</span><img src="https://static.wixstatic.com/media/a5f63d_0a4fd2d0666049b691d81032c22932a3~mv2.jpg" alt="AMER, duo jeune public en cours de création" loading="lazy"></div>
+        <div>
+          <span class="work-num">iv.</span>
+          <h3 class="display">Amer</h3>
+          <div class="tags"><span class="tag">Duo</span><span class="tag">Tout public, dès le jeune âge</span></div>
+          <p>Une tempête, un naufrage, la rencontre avec une créature. <em>AMER</em> parle du deuil et de la perte en mêlant écriture physique, sensibilité et humour. La recherche passe par le travail au sol, le théâtre physique et une attention à l’impact écologique de la création.</p>
+          <div class="credits">
+            <span><b>Conception</b> Isaie Santamaria, Maureen Mouttou</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="agenda">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow rv">03 · <b>Agenda</b></p>
+        <h2 class="display rv">Sur scène</h2>
+      </div>
+      <p class="rv">Représentations et résidences, des plus récentes aux plus anciennes.</p>
+    </div>
+
+    <div class="next rv" id="next"></div>
+
+    <div class="agenda-top">
+      <div class="filters" role="group" aria-label="Filtrer par pièce" id="filters">
+        <button aria-pressed="true" data-f="all">Tout</button>
+        <button aria-pressed="false" data-f="HOW ARE YOU?">How are you?</button>
+        <button aria-pressed="false" data-f="INNER">Inner</button>
+        <button aria-pressed="false" data-f="BRUT">Brut</button>
+      </div>
+    </div>
+
+    <div id="years"></div>
+
+    <p class="also">Également&nbsp;: carte blanche chorégraphique Sobanova au Théâtre Douze (Paris) et Rencontres chorégraphiques «&nbsp;Visages du Monde&nbsp;» (Cergy), avec <em>INNER</em>.</p>
+  </div>
+</section>
+
+<section class="sec" id="stages">
+  <div class="wrap">
+    <div class="stages-grid">
+      <div>
+        <p class="eyebrow rv">04 · <b>Stages &amp; workshops</b></p>
+        <h2 class="display rv" style="font-size:clamp(2.8rem,12vw,7.5rem);margin-top:.5rem">Transmettre</h2>
+        <p class="lead rv" style="margin-top:1.5rem">Maïlee, Fanny et Maureen interviennent régulièrement dans les écoles et centres de formation en danse.</p>
+        <ul class="offers">
+          <li class="rv"><span>a.</span><div><h3>Workshops</h3><p>Une journée ou un week-end autour du langage de la compagnie&nbsp;: instinct, poids, travail au sol.</p></div></li>
+          <li class="rv"><span>b.</span><div><h3>Créations avec des élèves</h3><p>Des pièces écrites pour les élèves, comme la création pour 22 danseurs à Cobosmika Seeds en 2025.</p></div></li>
+          <li class="rv"><span>c.</span><div><h3>Formats sur mesure</h3><p>Écoles, conservatoires, structures culturelles&nbsp;: on construit le format avec vous.</p></div></li>
+        </ul>
+        <a href="#contact" class="btn fill rv" data-sujet="Stage / workshop">Organiser un stage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+      <div class="stack rv">
+        <figure><img src="https://static.wixstatic.com/media/a5f63d_561e0bf2d5cf4351a92419776f227730~mv2.jpg" alt="Workshop de la compagnie" loading="lazy"></figure>
+        <figure><img src="https://static.wixstatic.com/media/a5f63d_afd9c9eb50114b8f849f474b96760d81~mv2.jpg" alt="Élèves en stage avec la compagnie" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">05 · Contact</p>
+      <h2 class="display">Écrivez-nous</h2>
+      <p style="max-width:40ch;margin-bottom:2rem">Programmation, résidence, stage, presse&nbsp;: une seule adresse, et on vous répond.</p>
+      <a class="mail" href="mailto:twofuscompany@gmail.com">twofuscompany@gmail.com</a>
+      <div class="socials">
+        <a href="https://www.instagram.com/cietwofus/" target="_blank" rel="noopener">Instagram · @cietwofus</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Un projet, une date, une question&nbsp;?</h3>
+      <label>Votre nom<input name="nom" autocomplete="name" required></label>
+      <label>Structure (facultatif)<input name="structure" autocomplete="organization"></label>
+      <label>Objet
+        <select name="sujet" id="sujet">
+          <option>Programmation d’une pièce</option>
+          <option>Accueil en résidence</option>
+          <option>Stage / workshop</option>
+          <option>Presse</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="btn ghost" type="submit">Préparer le mail <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      <p class="form-note">Le message s’ouvre dans votre messagerie, prêt à envoyer.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Compagnie TWØFUS · Vannes</span>
+    <a href="#top">Haut de page ↑</a>
+  </div>
+</footer>
+
+<script>
+// ——— Données de l'agenda (à mettre à jour ici) ———
+// type : "rep" = représentation, "res" = résidence
+const AGENDA = [
+  {d:"2026-05", piece:"BRUT", type:"rep", lieu:"Centre culturel Le Vieux Couvent", ville:"Muzillac"},
+  {d:"2025-11", piece:"INNER", type:"rep", lieu:"Théâtre de l’Uchronie", ville:"Lyon"},
+  {d:"2025-11", piece:"BRUT", type:"rep", lieu:"Théâtre de l’Uchronie", ville:"Lyon"},
+  {d:"2025-10", piece:"HOW ARE YOU?", type:"rep", lieu:"Théâtre La Gorga · première", ville:"Palamós (Espagne)"},
+  {d:"2025-09", piece:"HOW ARE YOU?", type:"res", lieu:"Théâtre de Wissous", ville:"Wissous"},
+  {d:"2025-09", piece:"HOW ARE YOU?", type:"res", lieu:"Cobosmika", ville:"Palamós (Espagne)"},
+  {d:"2025-07", piece:"BRUT", type:"rep", lieu:"Festival Danse à Milly", ville:"Milly-la-Forêt"},
+  {d:"2025-01", piece:"HOW ARE YOU?", type:"res", lieu:"Centre national de la danse", ville:"Pantin"},
+  {d:"2025-01", piece:"HOW ARE YOU?", type:"res", lieu:"Théâtre de Wissous", ville:"Wissous"},
+  {d:"2024-11", piece:"BRUT", type:"rep", lieu:"Festival IMPulsion", ville:"Lyon"},
+  {d:"2024-10", piece:"BRUT", type:"rep", lieu:"Le B.R.E.F, Rive Gauche", ville:"Vannes"},
+  {d:"2024-06", piece:"INNER", type:"rep", lieu:"Théâtre le Ranelagh", ville:"Paris"},
+  {d:"2024-06", piece:"BRUT", type:"res", lieu:"Le Croiseur", ville:"Lyon"},
+  {d:"2024-05", piece:"INNER", type:"rep", lieu:"Théâtre Philippe-Auguste", ville:"Vernon"},
+  {d:"2024-05", piece:"INNER", type:"rep", lieu:"Le Point Éphémère", ville:"Paris"},
+  {d:"2024-04", piece:"INNER", type:"res", lieu:"Théâtre Jean-Vilar", ville:"Suresnes"},
+  {d:"2024-01", piece:"INNER", type:"res", lieu:"Théâtre Saint-Exupéry", ville:"Wissous"},
+  {d:"2024-01", piece:"BRUT", type:"res", lieu:"Le B.R.E.F (janvier à mars)", ville:"Vannes"},
+  {d:"2022-10", piece:"INNER", type:"rep", lieu:"Théâtre La Gorga · version 15 min", ville:"Palamós (Espagne)"},
+  {d:"2022-09", piece:"INNER", type:"res", lieu:"Théâtre La Gorga · résidence technique", ville:"Palamós (Espagne)"},
+  {d:"2022-05", piece:"INNER", type:"res", lieu:"Cobosmika (mai-juin)", ville:"Palamós (Espagne)"}
+];
+
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now = new Date(); const thisMonth = now.getFullYear()*100 + (now.getMonth()+1);
+const key = d => +d.replace("-","");
+
+// Prochaines dates
+const upcoming = AGENDA.filter(e => key(e.d) >= thisMonth).sort((a,b)=>key(a.d)-key(b.d));
+const next = document.getElementById("next");
+if (upcoming.length){
+  const e = upcoming[0], [y,m] = e.d.split("-");
+  next.innerHTML = `<div><span class="eyebrow">Prochaine date</span><h3>${esc(e.piece)} · ${MOIS[m-1]} ${y}<br><span class="it">${esc(e.lieu)}, ${esc(e.ville)}</span></h3></div><a href="#contact" class="btn ghost">Infos &amp; réservations</a>`;
+} else {
+  next.innerHTML = `<div><span class="eyebrow">Prochaines dates</span><h3>La saison prochaine s’écrit en ce moment.<br><span class="it">Envie d’accueillir une pièce&nbsp;?</span></h3></div><a href="#contact" class="btn ghost" data-sujet="Programmation d’une pièce">Programmer la compagnie</a>`;
+}
+
+// Liste par année
+function render(f){
+  const list = AGENDA.filter(e => f==="all" || e.piece===f).sort((a,b)=>key(b.d)-key(a.d));
+  const byYear = {};
+  list.forEach(e => (byYear[e.d.slice(0,4)] ??= []).push(e));
+  document.getElementById("years").innerHTML = Object.keys(byYear).sort((a,b)=>b-a).map(y => `
+    <div class="year"><h3>${y}</h3><ul class="dates">${byYear[y].map(e => `
+      <li class="date"><span class="m">${MOIS[+e.d.slice(5)-1]}</span>
+        <span class="lieu"><span class="kind ${e.type}">${e.type==="rep"?"Scène":"Résidence"}</span>${esc(e.lieu)}<small>${esc(e.ville)}</small></span>
+        <span class="piece">${esc(e.piece)}</span></li>`).join("")}</ul></div>`).join("");
+}
+render("all");
+document.getElementById("filters").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  render(b.dataset.f);
+});
+
+// En-tête
+const head = document.getElementById("head");
+const onScroll = () => head.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// Menu mobile
+const burger = document.getElementById("burger");
+const toggle = open => {
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+};
+burger.addEventListener("click", () => toggle(!document.body.classList.contains("menu-open")));
+document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => toggle(false)));
+addEventListener("keydown", e => { if(e.key==="Escape") toggle(false); });
+
+// Lien actif
+const links = [...document.querySelectorAll("#nav a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) links.forEach(l => l.classList.toggle("on", l.getAttribute("href")==="#"+e.target.id));
+}), {rootMargin:"-45% 0px -50% 0px"});
+["compagnie","creations","agenda","stages","contact"].forEach(id => spy.observe(document.getElementById(id)));
+
+// Apparitions au défilement
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// Boutons qui pré-remplissent l'objet du message
+const sujet = document.getElementById("sujet");
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-sujet]"); if(a) sujet.value = a.dataset.sujet;
+});
+
+// Formulaire → mail prêt à envoyer
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, nom = f.nom.value.trim(), msg = f.message.value.trim();
+  if(!nom || !msg){ (nom ? f.message : f.nom).focus(); return; }
+  const corps = `${msg}\n\n${nom}${f.structure.value.trim() ? "\n"+f.structure.value.trim() : ""}`;
+  location.href = `mailto:twofuscompany@gmail.com?subject=${encodeURIComponent(f.sujet.value + " · " + nom)}&body=${encodeURIComponent(corps)}`;
+});
+
+document.getElementById("y").textContent = now.getFullYear();
+</script>
+</body>
+</html>
