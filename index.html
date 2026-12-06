@@ -141,7 +141,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 section{position:relative;z-index:2}
 .sec{padding:clamp(5rem,13vh,9rem) 0}
 .night{background:var(--night)}
-.rule{height:14px;background:repeating-linear-gradient(-45deg,var(--orange) 0 10px,transparent 10px 20px);opacity:.75}
+.rule{height:1px;background:linear-gradient(90deg,var(--red) 0 56px,var(--line) 56px)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
 .sec-head .label{display:flex;gap:1.1rem;color:var(--mute);margin-bottom:1.25rem}
 .sec-head .label b{color:var(--red)}
@@ -408,10 +408,6 @@ footer a:hover{color:var(--red)}
   <div class="fog" aria-hidden="true"></div>
   <h1 class="display">TW<span class="o">Ø</span>FUS</h1>
 </section>
-
-<div class="marquee" aria-hidden="true"><div class="track" id="track">
-  <span>Welcome</span><span>How are you?</span><span>Inner</span><span>Brut</span><span>Amer</span><span>First 2.0</span><span>Vannes</span><span>Palamós</span><span>Lyon</span><span>Paris</span>
-</div></div>
 
 <section class="manifesto">
   <div class="wrap">
@@ -717,7 +713,6 @@ if (calm || store.get("tw-intro")) intro.classList.add("done");
 else { store.set("tw-intro","1"); setTimeout(()=>intro.classList.add("done"),1250); }
 
 // Bandeau en boucle
-$("#track").innerHTML += $("#track").innerHTML;
 
 // ——— Projets ———
 const sujet = $("#sujet");
