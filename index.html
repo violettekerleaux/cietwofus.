@@ -192,18 +192,18 @@ section{position:relative;z-index:2}
 .fondu img{filter:contrast(1.05) brightness(.95)}
 /* Scènes en plusieurs plans : photo, titre, puis les corps détourés par-dessus */
 .layered{position:relative;padding:clamp(3rem,8vh,6rem) 0 clamp(4rem,10vh,7rem)}
-.stage{position:relative;width:100%;aspect-ratio:var(--r);
-  --fx:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);--fy:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);
+.stage{position:relative;width:min(100%,var(--w,960px));margin:0 auto;aspect-ratio:var(--r);container-type:inline-size;
+  --fx:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);--fy:linear-gradient(180deg,transparent,#000 22%,#000 76%,transparent);
   -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage .bgi{z-index:1}
-.stage .ttl{position:absolute;z-index:2;left:0;right:0;top:var(--ty);transform:translate(var(--dx,0),-50%);text-align:center;font-size:var(--fs);line-height:1;white-space:nowrap;margin:0;pointer-events:none;color:var(--white);will-change:transform}
+.stage .bgi{z-index:1;opacity:.9}
+.stage .ttl{position:absolute;z-index:2;left:0;right:0;top:var(--ty);transform:translate(var(--dx,0),-50%);text-align:center;font-size:var(--fs);font-size:var(--fq,var(--fs));line-height:1;white-space:nowrap;margin:0;pointer-events:none;color:var(--white);will-change:transform}
 .stage .ttl.vio{color:var(--red)}
 .stage .fgi{z-index:3;pointer-events:none}
-.below{position:relative;z-index:4;margin-top:clamp(-5rem,-6vw,-1.5rem)}
+.below{position:relative;z-index:4;margin-top:clamp(-3rem,-3vw,-1rem)}
 .say{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);line-height:1.35;max-width:36ch;margin:.9rem 0 1.8rem}
 .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,5rem);margin-top:3rem;max-width:1000px}
-.who figure{aspect-ratio:4/5;max-width:320px;margin-bottom:1.2rem}
+.who figure{aspect-ratio:4/5;max-width:250px;margin-bottom:1.2rem}
 .who figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 .who h3{font-family:var(--wide);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1rem,1.5vw,1.25rem)}
 .who .role{color:var(--red);margin:.4rem 0 .8rem}
@@ -449,9 +449,9 @@ footer a:hover{color:var(--red)}
 </section>
 
 <section class="layered" id="welcome" aria-labelledby="welcomeTitle">
-  <div class="stage rv" style="--r:1206/770">
+  <div class="stage rv" style="--r:1206/770;--w:900px">
     <img class="bgi" src="img/stage-welcome.jpg" alt="WELCOME : les deux interprètes" loading="lazy">
-    <h2 class="display ttl" id="welcomeTitle" style="--ty:40%;--fs:clamp(2.6rem,13vw,15rem)" data-drift>Welcome</h2>
+    <h2 class="display ttl" id="welcomeTitle" style="--ty:40%;--fs:clamp(2rem,9vw,8rem);--fq:13cqw" data-drift>Welcome</h2>
     <img class="fgi" src="img/stage-welcome-fg.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
   <div class="wrap below">
@@ -467,9 +467,9 @@ footer a:hover{color:var(--red)}
 <div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
 
 <section class="layered" id="compagnie">
-  <div class="stage rv" style="--r:1080/810">
+  <div class="stage rv" style="--r:1080/810;--w:760px">
     <img class="bgi" src="img/stage-cie.jpg" alt="Une danseuse bras ouverts dans un faisceau, une autre allongée au sol" loading="lazy">
-    <h2 class="display ttl" style="--ty:39%;--fs:clamp(2rem,10.5vw,13rem)" data-drift>Two of us</h2>
+    <h2 class="display ttl" style="--ty:39%;--fs:clamp(1.6rem,7vw,6.5rem);--fq:10.5cqw" data-drift>Two of us</h2>
     <img class="fgi" src="img/stage-cie-fg.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
   <div class="wrap below">
@@ -518,9 +518,9 @@ footer a:hover{color:var(--red)}
 </dialog>
 
 <section class="layered" id="agenda">
-  <div class="stage rv" style="--r:1520/1066">
+  <div class="stage rv" style="--r:1520/1066;--w:980px">
     <img class="bgi" src="img/stage-scene.jpg" alt="Six danseuses alignées, chacune dans un cercle de lumière" loading="lazy">
-    <h2 class="display ttl vio" style="--ty:50%;--fs:clamp(2rem,10.5vw,13rem)" data-drift>Sur scène</h2>
+    <h2 class="display ttl vio" style="--ty:50%;--fs:clamp(1.6rem,7vw,6.5rem);--fq:10.5cqw" data-drift>Sur scène</h2>
     <img class="fgi" src="img/stage-scene-fg.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
   <div class="wrap below">
