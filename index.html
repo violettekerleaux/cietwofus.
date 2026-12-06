@@ -190,6 +190,38 @@ section{position:relative;z-index:2}
 .fondu{--fx:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);--fy:linear-gradient(180deg,transparent,#000 15%,#000 80%,transparent);
   -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect;background:transparent!important}
 .fondu img{filter:contrast(1.05) brightness(.95)}
+/* Scènes en plusieurs plans : photo, titre, puis les corps détourés par-dessus */
+.layered{position:relative;padding:clamp(3rem,8vh,6rem) 0 clamp(4rem,10vh,7rem)}
+.stage{position:relative;width:100%;aspect-ratio:var(--r);
+  --fx:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);--fy:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);
+  -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .bgi{z-index:1}
+.stage .ttl{position:absolute;z-index:2;left:0;right:0;top:var(--ty);transform:translate(var(--dx,0),-50%);text-align:center;font-size:var(--fs);line-height:1;white-space:nowrap;margin:0;pointer-events:none;color:var(--white);will-change:transform}
+.stage .ttl.vio{color:var(--red)}
+.stage .fgi{z-index:3;pointer-events:none}
+.below{position:relative;z-index:4;margin-top:clamp(-5rem,-6vw,-1.5rem)}
+.say{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);line-height:1.35;max-width:36ch;margin:.9rem 0 1.8rem}
+.who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,5rem);margin-top:3rem;max-width:1000px}
+.who figure{aspect-ratio:4/5;max-width:320px;margin-bottom:1.2rem}
+.who figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.who h3{font-family:var(--wide);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1rem,1.5vw,1.25rem)}
+.who .role{color:var(--red);margin:.4rem 0 .8rem}
+.more-txt summary{cursor:pointer;list-style:none;display:inline-flex;gap:.6rem;align-items:center;color:var(--white-2);border-bottom:1px solid var(--line);padding:.3rem 0}
+.more-txt summary::-webkit-details-marker{display:none}
+.more-txt summary::after{content:"+";color:var(--red)}
+.more-txt[open] summary::after{content:"–"}
+.more-txt p{color:var(--white-2);font-size:.95rem;margin-top:.8rem;max-width:56ch}
+.third{margin-top:2.5rem;color:var(--white-2);max-width:60ch}
+.past{margin-top:2.5rem}
+.past>summary{list-style:none;cursor:pointer}
+.past>summary::-webkit-details-marker{display:none}
+.past[open]>summary{margin-bottom:2rem}
+.write{margin-top:2.5rem;max-width:560px}
+.write>summary{list-style:none;cursor:pointer}
+.write>summary::-webkit-details-marker{display:none}
+.write[open]>summary{margin-bottom:1.5rem}
+@media (max-width:700px){.who-grid{gap:1.25rem}.who h3{font-size:.78rem;letter-spacing:.06em}.who .role{font-size:.5rem}}
 /* WELCOME */
 .welcome-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .welcome-img{aspect-ratio:3/4;max-height:84vh}
@@ -301,7 +333,7 @@ dialog[open]{animation:open .45s cubic-bezier(.2,.7,.2,1)}
 .offers p{color:var(--white-2);font-size:.95rem}
 
 /* Contact */
-.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.contact-grid{grid-template-columns:minmax(0,1fr)!important;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
 .contact h2{font-size:clamp(2.1rem,5.6vw,5.6rem);margin:1.25rem 0 1.5rem}
 .mail-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 .mail{font-size:clamp(1.15rem,.9rem + 1.2vw,1.9rem);font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);word-break:break-word;line-height:1.3;transition:color .2s}
@@ -411,88 +443,59 @@ footer a:hover{color:var(--red)}
 
 <section class="manifesto">
   <div class="wrap">
-    <p class="lbl red rv" style="margin-bottom:1.75rem">// Depuis 2019</p>
+    <p class="lbl red rv" style="margin-bottom:1.75rem">// Danse contemporaine</p>
     <blockquote class="rv">Une gestuelle instinctive, <span class="glow">sauvage</span>, en quête d’états primitifs.</blockquote>
-    <div class="stats rv">
-      <div><strong>4</strong><span class="lbl">pièces au répertoire</span></div>
-      <div><strong>3</strong><span class="lbl">chorégraphes-interprètes</span></div>
-      <div><strong>FR · ES</strong><span class="lbl">Bretagne, Paris, Lyon, Catalogne</span></div>
-    </div>
   </div>
 </section>
 
-<section class="sec night welcome" id="welcome" aria-labelledby="welcomeTitle">
-  <div class="wrap welcome-grid">
-    <figure class="welcome-img ph fondu rv"><img src="img/welcome-cri-nb.jpg" alt="WELCOME : les deux interprètes, l’une crie" width="577" height="770"></figure>
-    <div>
-      <p class="lbl red rv">// Nouvelle création · 2027-2028</p>
-      <h2 class="display rv" id="welcomeTitle">Welcome</h2>
-      <div class="kick lbl rv"><span><b class="red">Duo</b> · 30 min</span><span>Chorégraphié et interprété par Maïlee Mouttou et Fanny Laï</span></div>
-      <p class="bienvenue rv">Soyez les bienvenus.</p>
-      <p class="txt rv">Un duo sur les mécanismes du pouvoir et de l’adhésion. Né d’une envie de questionner le présent, quand les discours se multiplient et que chacun semble vouloir convaincre, rallier, imposer sa vision.</p>
-      <p class="txt rv">Avec ironie et détournement, deux corps cherchent leur place dans un système dont ils ne maîtrisent pas toujours les règles. Quelque part entre adhésion et résistance.</p>
-      <div class="btns rv">
-        <button class="btn fill" type="button" data-open="WELCOME">Lire le propos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-        <a href="#contact" class="btn ghost" data-sujet="Programmation · WELCOME">Accueillir la création</a>
-      </div>
+<section class="layered" id="welcome" aria-labelledby="welcomeTitle">
+  <div class="stage rv" style="--r:1206/770">
+    <img class="bgi" src="img/stage-welcome.jpg" alt="WELCOME : les deux interprètes" loading="lazy">
+    <h2 class="display ttl" id="welcomeTitle" style="--ty:40%;--fs:clamp(2.6rem,13vw,15rem)" data-drift>Welcome</h2>
+    <img class="fgi" src="img/stage-welcome-fg.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="wrap below">
+    <p class="lbl red rv">Nouvelle création · 2027-2028 · Duo · 30 min</p>
+    <p class="say rv">Un duo sur les mécanismes du pouvoir et de l’adhésion, quelque part entre adhésion et résistance.</p>
+    <div class="btns rv">
+      <button class="btn fill" type="button" data-open="WELCOME">Lire le propos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      <a href="#contact" class="btn ghost" data-sujet="Programmation · WELCOME">Accueillir la création</a>
     </div>
   </div>
 </section>
 
 <div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
 
-<section class="sec" id="compagnie">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="label lbl rv"><b>01</b><span>La compagnie</span></p>
-        <h2 class="display rv">Two of us</h2>
-      </div>
-      <p class="rv">Fondée en 2023 par Maïlee Mouttou et Fanny Laï, rencontrées pendant leur formation en Espagne.</p>
+<section class="layered" id="compagnie">
+  <div class="stage rv" style="--r:1080/810">
+    <img class="bgi" src="img/stage-cie.jpg" alt="Une danseuse bras ouverts dans un faisceau, une autre allongée au sol" loading="lazy">
+    <h2 class="display ttl" style="--ty:39%;--fs:clamp(2rem,10.5vw,13rem)" data-drift>Two of us</h2>
+    <img class="fgi" src="img/stage-cie-fg.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="wrap below">
+    <p class="lbl red rv">La compagnie · depuis 2023</p>
+    <p class="say rv">Maïlee Mouttou et Fanny Laï se rencontrent pendant leur formation en Espagne. Leur danse est physique et instinctive&nbsp;: des mouvements bruts, de l’énergie, de la sensibilité.</p>
+    <div class="who-grid">
+      <article class="who rv">
+        <figure class="ph fondu"><img src="img/portrait-mailee.jpg" alt="Portrait de Maïlee Mouttou" loading="lazy" width="1201" height="1800"></figure>
+        <h3>Maïlee Mouttou</h3>
+        <p class="role lbl">Chorégraphe · interprète</p>
+        <details class="more-txt"><summary class="lbl">Biographie</summary>
+          <p>Originaire de Bretagne, elle se forme en Espagne et intègre la compagnie junior Cobosmika, où elle travaille avec plusieurs chorégraphes internationaux. Elle danse ensuite dans <em>Everything That’s Left</em> (Sita Ostheimer Company), <em>CHIROPTERA</em> de Damien Jalet à l’Opéra de Paris et <em>SYNCHRONICITY</em>, de Maud Le Pladec, pour la cérémonie d’ouverture des Jeux olympiques. Elle travaille aussi avec la compagnie Humanhood.</p>
+          <p>Elle enseigne à la formation professionnelle Cobosmika Seed’s et au Centre des Arts Vivants, à Paris.</p>
+        </details>
+      </article>
+      <article class="who rv">
+        <figure class="ph fondu"><img src="img/portrait-fanny.jpg" alt="Portrait de Fanny Laï" loading="lazy" width="1012" height="1521"></figure>
+        <h3>Fanny Laï</h3>
+        <p class="role lbl">Chorégraphe · interprète</p>
+        <details class="more-txt"><summary class="lbl">Biographie</summary>
+          <p>Originaire de Paris, elle débute en sport-études à l’Académie Américaine de Danse de Paris, puis rejoint le centre de formation Alvin Ailey à New York et la compagnie junior Cobosmika Seed’s en Espagne. Elle danse ensuite avec In Motus, Humanhood et la Sita Ostheimer Company, et participe à des projets publicitaires et de cinéma.</p>
+          <p>Elle rejoint l’équipe pédagogique du centre de formation Cobosmika Seed’s.</p>
+        </details>
+      </article>
     </div>
-    <div class="cie-grid">
-      <figure class="cie-img ph fondu rv">
-        <img width="1080" height="810" src="img/bras-ouverts.jpg" alt="Une danseuse bras ouverts dans un faisceau, une autre allongée au sol" loading="lazy">
-        
-      </figure>
-      <div class="cie-text">
-        <p class="lead rv">Après avoir dansé pour différents chorégraphes, Maïlee et Fanny créent la compagnie TWO OF US en 2023.</p>
-        <p class="rv">Leur danse est physique et instinctive&nbsp;: des mouvements bruts, de l’énergie, de la sensibilité. Leur travail part du ressenti, de l’écoute et de la relation entre les corps, à la recherche d’une gestuelle libre et organique où la technique rencontre la spontanéité.</p>
-        <p class="rv">La compagnie travaille entre la Bretagne, Paris, Lyon et Palamós, en Espagne.</p>
-        <div class="people">
-          <div class="person rv">
-            <div><h3>Maïlee Mouttou</h3><figure class="pp ph fondu"><img src="img/portrait-mailee.jpg" alt="Portrait de Maïlee Mouttou" loading="lazy" width="1201" height="1800"></figure></div>
-            <div>
-              <p class="role lbl">Cofondatrice · chorégraphe · interprète</p>
-              <p>Originaire de Bretagne, elle se forme en Espagne et intègre la compagnie junior Cobosmika, où elle travaille avec plusieurs chorégraphes internationaux. Elle danse ensuite dans <em>Everything That’s Left</em> (Sita Ostheimer Company), <em>CHIROPTERA</em> de Damien Jalet à l’Opéra de Paris et <em>SYNCHRONICITY</em>, de Maud Le Pladec, pour la cérémonie d’ouverture des Jeux olympiques. Elle travaille aussi avec la compagnie Humanhood.</p>
-              <p>Elle enseigne à la formation professionnelle Cobosmika Seed’s et au Centre des Arts Vivants, à Paris.</p>
-            </div>
-          </div>
-          <div class="person rv">
-            <div><h3>Fanny Laï</h3><figure class="pp ph fondu"><img src="img/portrait-fanny.jpg" alt="Portrait de Fanny Laï" loading="lazy" width="1012" height="1521"></figure></div>
-            <div>
-              <p class="role lbl">Cofondatrice · chorégraphe · interprète</p>
-              <p>Originaire de Paris, elle débute en sport-études à l’Académie Américaine de Danse de Paris, puis rejoint le centre de formation Alvin Ailey à New York et la compagnie junior Cobosmika Seed’s en Espagne. Elle danse ensuite avec In Motus, Humanhood et la Sita Ostheimer Company, et participe à des projets publicitaires et de cinéma.</p>
-              <p>Elle rejoint l’équipe pédagogique du centre de formation Cobosmika Seed’s.</p>
-            </div>
-          </div>
-          <div class="person rv">
-            <h3>Maureen</h3>
-            <div>
-              <p class="role lbl">Chorégraphe · interprète · depuis 2023</p>
-              <p>Autrice et interprète du solo <em>BRUT</em>, elle prépare <em>AMER</em>, un duo pour le jeune public.</p>
-            </div>
-          </div>
-        </div>
-        <ol class="timeline">
-          <li class="rv"><time>2022-2023</time>Le duo <em>FIRST</em>, présenté au festival ONADANCE.</li>
-          <li class="rv"><time>2023</time>Fondation de la compagnie TWO OF US. Maureen la rejoint et crée le solo <em>BRUT</em>.</li>
-          <li class="rv"><time>2024-2026</time><em>HOW ARE YOU?</em>, pièce pour six danseuses, créée à Palamós en octobre 2025.</li>
-          <li class="rv"><time>2025-2026</time>Le duo <em>INNER</em>.</li>
-          <li class="rv"><time>2027-2028</time>Le duo <em>WELCOME</em>, en création. <em>AMER</em>, duo jeune public, en préparation.</li>
-        </ol>
-      </div>
-    </div>
+    <p class="third rv">Avec Maureen, chorégraphe et interprète, autrice du solo <em>BRUT</em> et du duo jeune public <em>AMER</em>, en préparation.</p>
   </div>
 </section>
 
@@ -503,10 +506,8 @@ footer a:hover{color:var(--red)}
         <p class="label lbl rv"><b>02</b><span>Projets</span></p>
         <h2 class="display rv">Répertoire</h2>
       </div>
-      <p class="rv">Du solo à la pièce de groupe. Ouvrez une pièce pour tout savoir et la programmer.</p>
     </div>
     <ul class="works" id="works"></ul>
-    <p class="hint lbl rv">Teasers et dossiers artistiques sur demande</p>
   </div>
 </section>
 <div class="float" id="float" aria-hidden="true"><div class="ph" id="floatBox"><img alt="" id="floatImg"></div></div>
@@ -516,44 +517,25 @@ footer a:hover{color:var(--red)}
   <div class="sheet" id="sheetBody"></div>
 </dialog>
 
-<section class="sec" aria-label="Images">
-  <div class="wrap gallery-head">
-    <p class="lbl rv" style="display:flex;gap:1.1rem;color:var(--mute)"><b class="red">//</b><span>Images de scène</span></p>
-    <div class="gallery-nav">
-      <button id="gPrev" aria-label="Images précédentes">←</button>
-      <button id="gNext" aria-label="Images suivantes">→</button>
-    </div>
+<section class="layered" id="agenda">
+  <div class="stage rv" style="--r:1520/1066">
+    <img class="bgi" src="img/stage-scene.jpg" alt="Six danseuses alignées, chacune dans un cercle de lumière" loading="lazy">
+    <h2 class="display ttl vio" style="--ty:50%;--fs:clamp(2rem,10.5vw,13rem)" data-drift>Sur scène</h2>
+    <img class="fgi" src="img/stage-scene-fg.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
-  <div class="gallery" id="gallery" tabindex="0" aria-label="Galerie de photos, défilement horizontal">
-    <figure class="ph fondu" style="aspect-ratio:1520/1066"><img width="1520" height="1066" src="img/plongee-projecteurs.jpg" alt="Six danseuses alignées, chacune dans un cercle de lumière"></figure>
-    <figure class="ph fondu" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/duo-elan.jpg" alt="Deux danseuses en plein élan"></figure>
-    <figure class="ph fondu" style="aspect-ratio:800/533"><img width="800" height="533" src="img/trio-violet.jpg" alt="Trois danseuses alignées dans une lumière violette"></figure>
-    <figure class="ph fondu" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/douche-de-lumiere.jpg" alt="Silhouette sous une douche de lumière"></figure>
-    <figure class="ph fondu" style="aspect-ratio:1080/810"><img width="1080" height="810" src="img/scene-rouge.jpg" alt="Étreinte sous la lumière rouge"></figure>
-  </div>
-</section>
-
-<section class="sec night" id="agenda">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="label lbl rv"><b>03</b><span>Calendrier</span></p>
-        <h2 class="display rv">Sur scène</h2>
-      </div>
-      <p class="rv">Résidences et représentations, à venir et passées.</p>
-    </div>
+  <div class="wrap below">
     <div class="next rv" id="next"></div>
-    <div class="filters lbl" role="group" aria-label="Filtrer par pièce" id="filters">
-      <button aria-pressed="true" data-f="all">Tout</button>
-      <button aria-pressed="false" data-f="WELCOME">Welcome</button>
-      <button aria-pressed="false" data-f="HOW ARE YOU?">How are you?</button>
-      <button aria-pressed="false" data-f="INNER">Inner</button>
-      <button aria-pressed="false" data-f="BRUT">Brut</button>
-    </div>
-    <ul class="board" id="board" aria-live="polite"></ul>
-    <button class="btn ghost more" id="more"></button>
-    <p class="also">Également&nbsp;: carte blanche chorégraphique Sobanova au Théâtre Douze (Paris) et Rencontres chorégraphiques «&nbsp;Visages du Monde&nbsp;» (Cergy), avec <em>INNER</em>.</p>
-    <p class="partners"><b class="red lbl">Ils accompagnent la compagnie</b><br>Bergerie de Soffin · Ferme du Grand Béon · Acció Cultural · Théâtre La Gorga · Cobosmika Company · ONADANCE · Le Croiseur</p>
+    <details class="past rv"><summary class="btn ghost">Tout le parcours</summary>
+      <div class="filters lbl" role="group" aria-label="Filtrer par pièce" id="filters">
+        <button aria-pressed="true" data-f="all">Tout</button>
+        <button aria-pressed="false" data-f="WELCOME">Welcome</button>
+        <button aria-pressed="false" data-f="HOW ARE YOU?">How are you?</button>
+        <button aria-pressed="false" data-f="INNER">Inner</button>
+        <button aria-pressed="false" data-f="BRUT">Brut</button>
+      </div>
+      <ul class="board" id="board" aria-live="polite"></ul>
+      <button class="btn ghost more" id="more"></button>
+    </details>
   </div>
 </section>
 
@@ -563,42 +545,32 @@ footer a:hover{color:var(--red)}
       <div>
         <p class="lbl rv" style="display:flex;gap:1.1rem;color:var(--mute);margin-bottom:1.25rem"><b class="red">04</b><span>Stages &amp; workshops</span></p>
         <h2 class="display rv">Transmettre</h2>
-        <p class="lead rv" style="margin-top:1.5rem">Maïlee et Fanny enseignent à la formation professionnelle Cobosmika Seed’s, en Espagne, et Maïlee au Centre des Arts Vivants, à Paris.</p>
-        <ul class="offers">
-          <li class="rv"><span class="lbl">A/</span><div><h3>Workshops</h3><p>Une journée ou un week-end autour du langage de la compagnie&nbsp;: instinct, poids, travail au sol.</p></div></li>
-          <li class="rv"><span class="lbl">B/</span><div><h3>Créations avec des élèves</h3><p>Des pièces écrites pour les élèves, comme la création pour 22 danseurs à Cobosmika Seeds en 2025.</p></div></li>
-          <li class="rv"><span class="lbl">C/</span><div><h3>Formats sur mesure</h3><p>Écoles, conservatoires, structures culturelles&nbsp;: on construit le format avec vous.</p></div></li>
-        </ul>
+        <p class="say rv" style="margin-top:1.5rem">Workshops, créations avec des élèves, formats sur mesure&nbsp;: Maïlee et Fanny transmettent le langage de la compagnie.</p>
         <a href="#contact" class="btn fill rv" data-sujet="Stage / workshop">Organiser un stage <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
-      <div class="stack rv">
-        <figure class="ph fondu"><img src="img/trio-violet.jpg" alt="Trois danseuses en tenues violettes" loading="lazy" width="800" height="533"></figure>
-        <figure class="ph fondu"><img src="img/douche-de-lumiere.jpg" alt="Silhouette sous une douche de lumière" loading="lazy" width="1080" height="810"></figure>
-      </div>
+      <figure class="ph fondu rv" style="aspect-ratio:4/5"><img src="img/douche-de-lumiere.jpg" alt="Silhouette sous une douche de lumière" loading="lazy" width="1080" height="810" style="width:100%;height:100%;object-fit:cover"></figure>
     </div>
   </div>
 </section>
-
-<div class="wrap"><div class="rule rv" aria-hidden="true"></div></div>
 
 <section class="sec" id="contact">
   <div class="wrap contact-grid">
     <div>
       <p class="lbl" style="display:flex;gap:1.1rem;color:var(--mute)"><b class="red">05</b><span>Contact</span></p>
       <h2 class="display">Écrivez<span class="glow">-</span><br>nous</h2>
-      <p style="max-width:42ch;margin-bottom:2rem;color:var(--white-2)">Programmation, résidence, stage, presse&nbsp;: écrivez-nous ou appelez directement Maïlee ou Fanny.</p>
+      
       <div class="mail-row">
         <a class="mail" href="mailto:twofuscompany@gmail.com">twofuscompany@gmail.com</a>
         <button class="copy lbl" id="copy" type="button">Copier</button>
       </div>
       <div class="coords">
         <div><p class="lbl">Téléphone</p><p>Maïlee Mouttou · <a href="tel:+33624046176">+33&nbsp;6&nbsp;24&nbsp;04&nbsp;61&nbsp;76</a><br>Fanny Laï · <a href="tel:+33619021653">+33&nbsp;6&nbsp;19&nbsp;02&nbsp;16&nbsp;53</a></p></div>
-        <div><p class="lbl">Adresse postale</p><p>18 rue Jean Jaurès, 56000 Vannes</p></div>
       </div>
       <div class="socials lbl">
         <a href="https://www.instagram.com/cietwofus/" target="_blank" rel="noopener">Instagram · @cietwofus ↗</a>
       </div>
     </div>
+    <details class="write"><summary class="btn ghost">Écrire un message</summary>
     <form id="form" novalidate>
       <h3>Un projet, une date, une question&nbsp;?</h3>
       <label class="lbl">Votre nom<input name="nom" autocomplete="name" required></label>
@@ -621,6 +593,7 @@ footer a:hover{color:var(--red)}
       <button class="btn fill" type="submit">Préparer le mail <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
       <p class="form-note">Le message s’ouvre dans votre messagerie, prêt à partir.</p>
     </form>
+    </details>
   </div>
 </section>
 
@@ -632,7 +605,7 @@ footer a:hover{color:var(--red)}
     <span>© <span id="y"></span> Compagnie TWØFUS · Vannes</span>
     <span>Photos de scène&nbsp;: Garance Li, Guy Coste</span>
     <a href="#top">Haut de page ↑</a>
-    <span class="legal">Association loi 1901 «&nbsp;TWO OF US&nbsp;» · SIRET 921&nbsp;341&nbsp;632&nbsp;00013 · APE 8552Z</span>
+    <span class="legal">Partenaires&nbsp;: Bergerie de Soffin · Ferme du Grand Béon · Acció Cultural · Théâtre La Gorga · Cobosmika Company · ONADANCE · Le Croiseur<br>18 rue Jean Jaurès, 56000 Vannes · Association loi 1901 «&nbsp;TWO OF US&nbsp;» · SIRET 921&nbsp;341&nbsp;632&nbsp;00013 · APE 8552Z</span>
   </div>
 </footer>
 
@@ -757,8 +730,8 @@ $("#closeSheet").addEventListener("click", () => sheet.close());
 sheet.addEventListener("click", e => { if(e.target===sheet) sheet.close(); });
 sheetBody.addEventListener("click", e => {
   const p = e.target.closest("[data-prog]"), d = e.target.closest("[data-dates]");
-  if(p){ sheet.close(); sujet.value = "Programmation · " + p.dataset.prog; $("#contact").scrollIntoView(); setTimeout(()=>$("#form").nom.focus({preventScroll:true}),500); }
-  if(d){ sheet.close(); setFilter(d.dataset.dates); $("#agenda").scrollIntoView(); }
+  if(p){ sheet.close(); $("details.write").open = true; sujet.value = "Programmation · " + p.dataset.prog; $("#contact").scrollIntoView(); setTimeout(()=>$("#form").nom.focus({preventScroll:true}),500); }
+  if(d){ sheet.close(); setFilter(d.dataset.dates); $("details.past").open = true; $("#agenda").scrollIntoView(); }
 });
 
 // ——— Calendrier ———
@@ -790,13 +763,17 @@ $("#filters").addEventListener("click", e => { const b = e.target.closest("butto
 $("#more").addEventListener("click", () => { showAll = !showAll; renderBoard(); });
 renderBoard();
 
-// ——— Galerie ———
-const gal = $("#gallery"), step = () => Math.max(280, gal.clientWidth * .6);
-$("#gPrev").addEventListener("click", () => gal.scrollBy({left:-step(), behavior:"smooth"}));
-$("#gNext").addEventListener("click", () => gal.scrollBy({left:step(), behavior:"smooth"}));
+// ——— Photos en bichromie (écrans tactiles) ———
 if (!fine) { // écrans tactiles : la bichromie s'efface quand l'image est bien visible
   const rev = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), {threshold:.7});
   $$(".duo").forEach(el => rev.observe(el));
+}
+
+// ——— Les titres glissent doucement derrière les corps au défilement ———
+const drifts = $$("[data-drift]");
+if (!calm && drifts.length) {
+  const drift = () => { const vh = innerHeight; drifts.forEach(t => { const r = t.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height/2 - vh/2) / vh; t.style.setProperty("--dx", (k * 8).toFixed(2) + "%"); }); };
+  addEventListener("scroll", () => requestAnimationFrame(drift), {passive:true}); drift();
 }
 
 // ——— En-tête, progression, menu ———
@@ -842,7 +819,7 @@ if (fine) {
   })();
 }
 
-document.addEventListener("click", e => { const a = e.target.closest("[data-sujet]"); if(a) sujet.value = a.dataset.sujet; });
+document.addEventListener("click", e => { const a = e.target.closest("[data-sujet]"); if(a){ sujet.value = a.dataset.sujet; $("details.write").open = true; } });
 
 $("#copy").addEventListener("click", async e => {
   const b = e.currentTarget;
