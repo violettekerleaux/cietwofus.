@@ -142,6 +142,21 @@ section{position:relative;z-index:2}
 .sec{padding:clamp(5rem,13vh,9rem) 0}
 .night{background:var(--night)}
 .rule{height:1px;background:linear-gradient(90deg,var(--red) 0 56px,var(--line) 56px)}
+.vids{margin-top:clamp(4rem,10vh,7rem)}
+.vids .label{color:var(--mute);margin:0 auto 1.5rem;max-width:1080px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);max-width:1080px;margin:0 auto}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;
+  --fx:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);--fy:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-image:var(--fx),var(--fy);-webkit-mask-composite:source-in;mask-image:var(--fx),var(--fy);mask-composite:intersect}
+.vid img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.95);transition:filter .6s,transform 1.2s}
+.vid:hover img,.vid:focus-visible img{filter:grayscale(.15) contrast(1.05) brightness(1);transform:scale(1.03)}
+.vid .vn{position:absolute;left:12%;bottom:14%;font:700 .7rem/1 var(--wide,inherit);letter-spacing:.2em;color:var(--white-2)}
+.vid .vp{position:absolute;left:50%;top:50%;width:3.4rem;height:3.4rem;margin:-1.7rem 0 0 -1.7rem;border:1px solid rgba(255,255,255,.55);border-radius:50%;transition:border-color .3s,transform .3s}
+.vid .vp::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-left:.7rem solid var(--white);border-top:.42rem solid transparent;border-bottom:.42rem solid transparent}
+.vid:hover .vp{border-color:var(--red);transform:scale(1.08)}
+.vid.on{-webkit-mask-image:none;mask-image:none;cursor:default}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.vgrid{grid-template-columns:1fr}}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,6vh,4.5rem)}
 .sec-head .label{display:flex;gap:1.1rem;color:var(--mute);margin-bottom:1.25rem}
 .sec-head .label b{color:var(--red)}
@@ -449,9 +464,9 @@ footer a:hover{color:var(--red)}
 </section>
 
 <section class="layered" id="welcome" aria-labelledby="welcomeTitle">
-  <div class="stage rv" style="--r:1206/770;--w:900px">
-    <img class="bgi" src="img/stage-welcome.jpg" alt="WELCOME : les deux interprètes" loading="lazy">
-    <h2 class="display ttl" id="welcomeTitle" style="--ty:40%;--fs:clamp(2rem,9vw,8rem);--fq:13cqw" data-drift>Welcome</h2>
+  <div class="stage rv" style="--r:1166/910;--w:820px">
+    <img class="bgi" src="img/stage-welcome.jpg" alt="Les deux danseuses, bras ouverts, sous les projecteurs" loading="lazy">
+    <h2 class="display ttl" id="welcomeTitle" style="--ty:31%;--fs:clamp(2rem,9vw,8rem);--fq:14cqw" data-drift>Welcome</h2>
     <img class="fgi" src="img/stage-welcome-fg.webp" alt="" aria-hidden="true" loading="lazy">
   </div>
   <div class="wrap below">
@@ -508,6 +523,13 @@ footer a:hover{color:var(--red)}
       </div>
     </div>
     <ul class="works" id="works"></ul>
+    <div class="vids" aria-label="Vidéos">
+      <p class="label lbl rv"><span>En mouvement</span></p>
+      <div class="vgrid">
+        <button class="vid rv" data-yt="4bEQefpgYtc" aria-label="Lire la vidéo 1"><img src="https://i.ytimg.com/vi/4bEQefpgYtc/hqdefault.jpg" alt="" loading="lazy"><span class="vn">01</span><span class="vp" aria-hidden="true"></span></button>
+        <button class="vid rv" data-yt="4PosTF9XhwM" aria-label="Lire la vidéo 2"><img src="https://i.ytimg.com/vi/4PosTF9XhwM/hqdefault.jpg" alt="" loading="lazy"><span class="vn">02</span><span class="vp" aria-hidden="true"></span></button>
+      </div>
+    </div>
   </div>
 </section>
 <div class="float" id="float" aria-hidden="true"><div class="ph" id="floatBox"><img alt="" id="floatImg"></div></div>
@@ -770,6 +792,11 @@ if (!fine) { // écrans tactiles : la bichromie s'efface quand l'image est bien 
 }
 
 // ——— Les titres glissent doucement derrière les corps au défilement ———
+$$(".vid").forEach(b => b.addEventListener("click", () => {
+  if (b.classList.contains("on")) return;
+  b.classList.add("on");
+  b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="Vidéo TWØFUS" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}));
 const drifts = $$("[data-drift]");
 if (!calm && drifts.length) {
   const drift = () => { const vh = innerHeight; drifts.forEach(t => { const r = t.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height/2 - vh/2) / vh; t.style.setProperty("--dx", (k * 8).toFixed(2) + "%"); }); };
